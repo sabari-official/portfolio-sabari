@@ -53,8 +53,11 @@ export function StudioAtmosphereCanvas({
     let height = canvas.parentElement?.clientHeight || window.innerHeight;
 
     const resize = () => {
-      width = canvas.parentElement?.clientWidth || window.innerWidth;
-      height = canvas.parentElement?.clientHeight || window.innerHeight;
+      const nextW = canvas.parentElement?.clientWidth || window.innerWidth;
+      const nextH = canvas.parentElement?.clientHeight || window.innerHeight;
+      if (nextW === canvas.width && nextH === canvas.height && nextW > 0) return;
+      width = nextW;
+      height = nextH;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

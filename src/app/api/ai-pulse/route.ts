@@ -138,13 +138,13 @@ async function fetchLiveTechNews(
     useHn
       ? fetch(
           "https://hn.algolia.com/api/v1/search_by_date?query=AI+OR+LLM+OR+agents+OR+RAG&tags=story&hitsPerPage=8",
-          { headers, signal: AbortSignal.timeout(4500), cache: "no-store" }
+          { headers, signal: AbortSignal.timeout(3500), cache: "no-store" }
         )
       : Promise.resolve(null),
     useDevto
       ? fetch("https://dev.to/api/articles?tag=ai&top=7&per_page=6", {
           headers,
-          signal: AbortSignal.timeout(4500),
+          signal: AbortSignal.timeout(3500),
           cache: "no-store",
         })
       : Promise.resolve(null),
@@ -294,6 +294,13 @@ export async function GET(req: NextRequest) {
       sourcesSummary,
       updatedAt: new Date().toISOString(),
     },
-    { headers: { "Cache-Control": forceRefresh || (hnCount === 0 && devtoCount === 0) ? "no-store" : "public, max-age=300" } }
+    {
+      headers: {
+        "Cache-Control":
+          forceRefresh || (hnCount === 0 && devtoCount === 0)
+            ? "no-store"
+            : "public, max-age=300, s-maxage=900, stale-while-revalidate=3600",
+      },
+    }
   );
 }

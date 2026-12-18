@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Oxanium, Plus_Jakarta_Sans, Syne } from "next/font/google";
-import { getPublicPortfolioSnapshot } from "@/lib/data/public-snapshot";
+import { getPublicPortfolioSnapshot, resolvePublicSiteUrl } from "@/lib/data/public-snapshot";
 import "./globals.css";
 
 const syne = Syne({
@@ -35,6 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const snapshot = getPublicPortfolioSnapshot();
   const { metadata } = snapshot;
   return {
+    metadataBase: new URL(resolvePublicSiteUrl(metadata.canonicalUrl)),
     title: metadata.siteTitle,
     description: metadata.metaDescription,
     keywords: metadata.seoKeywords?.length ? metadata.seoKeywords : undefined,

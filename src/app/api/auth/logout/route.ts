@@ -4,8 +4,12 @@ import {
   SESSION_COOKIE_NAME,
   verifySameOrigin,
 } from "@/lib/auth/session";
+import { isStudioDisabled } from "@/lib/data/public-snapshot";
 
 export async function POST(req: NextRequest) {
+  if (isStudioDisabled()) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
   if (!verifySameOrigin(req)) {
     return NextResponse.json({ error: "Forbidden origin" }, { status: 403 });
   }

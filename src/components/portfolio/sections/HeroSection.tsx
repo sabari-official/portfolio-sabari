@@ -399,6 +399,8 @@ export function HeroSection({
             alt={`${profile.name} studio portrait`}
             width={854}
             height={1282}
+            loading="eager"
+            decoding="async"
             fetchPriority="high"
             className="hero-cutout-enter h-full max-h-[780px] w-auto object-contain object-bottom [filter:drop-shadow(0_12px_20px_rgba(0,0,0,0.85))]"
           />
@@ -491,6 +493,8 @@ export function HeroSection({
               alt={`${profile.name} studio portrait`}
               width={854}
               height={1282}
+              loading="eager"
+              decoding="async"
               fetchPriority="high"
               className="hero-cutout-enter h-[min(50dvh,420px)] w-auto max-w-none object-contain object-bottom [filter:drop-shadow(0_10px_20px_rgba(0,0,0,0.88))]"
             />
