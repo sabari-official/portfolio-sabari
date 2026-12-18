@@ -355,17 +355,28 @@ export function StudioWorkspace({
         const res = await fetch("/api/cms/snapshot", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "publish_all" }),
+          body: JSON.stringify({ action: "publish_all", deployToVercel: !silent }),
         });
         if (res.ok) {
           const pubData = (await res.json().catch(() => ({}))) as {
             exportedSnapshot?: boolean;
             gitPushStatus?: string;
+            gitError?: string;
+            deployHookTriggered?: boolean;
           };
           broadcastLivePublish();
           setPublished(draft);
           setSavingState("saved");
-          const suffix = pubData.gitPushStatus === "pushed" ? " · Vercel Push Sent" : "";
+          const suffix =
+            pubData.gitPushStatus === "pushed"
+              ? " · Pushed to GitHub -> Vercel deploy triggered"
+              : pubData.gitPushStatus === "skipped"
+                ? pubData.deployHookTriggered
+                  ? " · Synced with GitHub + Vercel deploy hook triggered"
+                  : " · Synced with GitHub (no new diff)"
+                : pubData.gitPushStatus === "error"
+                  ? ` · GitHub/Vercel push error (${pubData.gitError || "check network/auth"})`
+                  : "";
           reportStatus(
             silent
               ? `Live site synced automatically${suffix}`

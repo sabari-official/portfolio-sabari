@@ -18,6 +18,7 @@ export default defineConfig({
     timeout: 60_000,
     env: {
       ENABLE_STUDIO: "true",
+      DISABLE_AUTO_GIT_PUSH: "true",
     },
   },
 });

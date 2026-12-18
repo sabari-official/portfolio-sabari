@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   const auth = requireCmsAuth(req, true);
   if (auth.error) return auth.error;
 
-  let body: { action?: string; versionId?: string; messageId?: string };
+  let body: { action?: string; versionId?: string; messageId?: string; deployToVercel?: boolean };
   try {
     body = await req.json();
   } catch {
@@ -54,29 +54,70 @@ export async function POST(req: NextRequest) {
     emitPortfolioPublished();
 
     let gitPushStatus: "disabled" | "pushed" | "skipped" | "error" = "disabled";
-    if (!isStudioDisabled() && process.env.ENABLE_AUTO_GIT_PUSH === "true") {
+    let gitError: string | undefined;
+    let deployHookTriggered = false;
+
+    const shouldPushRemote =
+      body.deployToVercel === true &&
+      !isStudioDisabled() &&
+      process.env.ENABLE_AUTO_GIT_PUSH === "true" &&
+      process.env.DISABLE_AUTO_GIT_PUSH !== "true";
+
+    if (shouldPushRemote) {
+      const gitEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0" };
       try {
-        await execFileAsync("git", ["add", "src/data/portfolio.ts", "public/uploads"], {
-          cwd: process.cwd(),
-          timeout: 10000,
-        });
+        await execFileAsync(
+          "git",
+          ["add", "--all", "--", "src/data/portfolio.ts", "public/uploads"],
+          { cwd: process.cwd(), env: gitEnv, timeout: 10000 }
+        );
         const { stdout: statusOut } = await execFileAsync(
           "git",
-          ["status", "--porcelain", "src/data/portfolio.ts", "public/uploads"],
-          { cwd: process.cwd(), timeout: 8000 }
+          ["status", "--porcelain", "--", "src/data/portfolio.ts", "public/uploads"],
+          { cwd: process.cwd(), env: gitEnv, timeout: 8000 }
         );
         if (statusOut.trim().length > 0) {
           await execFileAsync("git", ["commit", "-m", "chore(cms): publish portfolio"], {
             cwd: process.cwd(),
-            timeout: 10000,
+            env: gitEnv,
+            timeout: 12000,
           });
-          await execFileAsync("git", ["push"], { cwd: process.cwd(), timeout: 25000 });
+          await execFileAsync("git", ["push", "origin", "HEAD:main"], {
+            cwd: process.cwd(),
+            env: gitEnv,
+            timeout: 30000,
+          });
           gitPushStatus = "pushed";
         } else {
-          gitPushStatus = "skipped";
+          // Push any pending unpushed local publish commits if ahead of origin/main
+          const { stdout: aheadOut } = await execFileAsync(
+            "git",
+            ["rev-list", "--count", "origin/main..HEAD"],
+            { cwd: process.cwd(), env: gitEnv, timeout: 8000 }
+          ).catch(() => ({ stdout: "0" }));
+          if (Number(aheadOut.trim()) > 0) {
+            await execFileAsync("git", ["push", "origin", "HEAD:main"], {
+              cwd: process.cwd(),
+              env: gitEnv,
+              timeout: 30000,
+            });
+            gitPushStatus = "pushed";
+          } else {
+            gitPushStatus = "skipped";
+          }
         }
-      } catch {
+
+        const hookUrl = process.env.VERCEL_DEPLOY_HOOK_URL?.trim();
+        if (hookUrl && /^https:\/\/api\.vercel\.com\/v1\/integrations\/deploy\//i.test(hookUrl)) {
+          const hookRes = await fetch(hookUrl, {
+            method: "POST",
+            signal: AbortSignal.timeout(8000),
+          }).catch(() => null);
+          deployHookTriggered = Boolean(hookRes?.ok);
+        }
+      } catch (err) {
         gitPushStatus = "error";
+        gitError = err instanceof Error ? err.message.slice(0, 180) : "Git push failed";
       }
     }
 
@@ -84,6 +125,8 @@ export async function POST(req: NextRequest) {
       ok: true,
       exportedSnapshot: true,
       gitPushStatus,
+      gitError,
+      deployHookTriggered,
       publishedAt: new Date().toISOString(),
     });
   }
