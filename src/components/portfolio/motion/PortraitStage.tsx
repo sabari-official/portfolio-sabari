@@ -25,6 +25,7 @@ interface PortraitStageProps {
   revealDirection?: PortraitEntryEffect;
   maskBottom?: boolean;
   showAura?: boolean;
+  scalePct?: number;
   className?: string;
   imgClassName?: string;
 }
@@ -39,6 +40,7 @@ export function PortraitStage({
   revealDirection = "up",
   maskBottom = false,
   showAura = false,
+  scalePct = 100,
   className = "",
   imgClassName = "",
 }: PortraitStageProps) {
@@ -118,8 +120,15 @@ export function PortraitStage({
     return () => ctx.revert();
   }, [priority, revealDirection]);
 
+  const scale = Math.max(0.75, Math.min(1.35, scalePct / 100));
+  const scaleOrigin = focalPosition.startsWith("0%") ? "bottom left" : "bottom center";
+
   return (
-    <div ref={wrapRef} className={`relative ${className}`}>
+    <div
+      ref={wrapRef}
+      style={scale !== 1 ? { transform: `scale(${scale})`, transformOrigin: scaleOrigin } : undefined}
+      className={`relative transition-transform duration-300 ${className}`}
+    >
       {showAura && <div className="rim-aura pointer-events-none absolute inset-0" aria-hidden="true" />}
       <img
         ref={imgRef}

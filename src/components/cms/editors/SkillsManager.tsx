@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { SkillItem } from "@/lib/types";
 import { defaultSkillCategories } from "@/lib/validation/schemas";
-import { TechLogoBadge } from "../../portfolio/shared/TechLogoBadge";
+import { TechLogoBadge } from "@/components/portfolio/shared/TechLogoBadge";
 
 interface SkillsManagerProps {
   skills: SkillItem[];

@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import type { ContactSettings, ProfileContent } from "@/lib/types";
+import type { ContactSettings, ProfileContent, SiteMetadata } from "@/lib/types";
 import { PortraitStage } from "../motion/PortraitStage";
 import { TechLogoBadge } from "../shared/TechLogoBadge";
 
 interface ContactSectionProps {
   profile: ProfileContent;
   contact: ContactSettings;
+  metadata?: SiteMetadata;
 }
 
-export function ContactSection({ profile, contact }: ContactSectionProps) {
+export function ContactSection({ profile, contact, metadata }: ContactSectionProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const contactPhoto = profile.contactPhotoPath || "/photos/contact-point.webp";
 
@@ -42,6 +43,7 @@ export function ContactSection({ profile, contact }: ContactSectionProps) {
               focalPosition="50% 100%"
               revealDirection="pedestal-rise"
               maskBottom={false}
+              scalePct={metadata?.contactImageScale ?? metadata?.sectionImageScale ?? 108}
               imgClassName="object-bottom"
               className="h-[310px] w-[210px] sm:h-[380px] sm:w-[255px] lg:h-[465px] lg:w-[310px]"
             />
@@ -73,7 +75,7 @@ export function ContactSection({ profile, contact }: ContactSectionProps) {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#3A3D48] bg-[#0B0B0D] px-4 py-3 font-mono-tech text-xs font-medium text-[#F4F1EA] transition-colors hover:border-[#38B87C]"
+                className="hidden min-h-[48px] items-center justify-center rounded-xl border border-[#3A3D48] bg-[#0B0B0D] px-4 py-3 font-mono-tech text-xs font-medium text-[#F4F1EA] transition-colors hover:border-[#38B87C] md:inline-flex"
               >
                 {copiedEmail ? "Copied!" : "Copy"}
               </button>

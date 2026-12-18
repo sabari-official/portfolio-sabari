@@ -1,14 +1,19 @@
 import { NextResponse } from "next/server";
-import { getPublicPortfolioSnapshot } from "@/lib/data/public-snapshot";
+import { getPublicPortfolioSnapshot, resolvePublicSiteUrl } from "@/lib/data/public-snapshot";
 
 export async function GET() {
   const snap = getPublicPortfolioSnapshot();
   const { profile, projects, skills, experiences, contact, metadata } = snap;
+  const baseUrl = resolvePublicSiteUrl(metadata.canonicalUrl);
 
   const lines: string[] = [
     `# ${profile.name} — ${profile.roleTitle || "Applied AI engineer"}`,
     "",
     `> ${metadata.aiSummary || metadata.metaDescription}`,
+    "",
+    "## Profile URLs",
+    `- Profile: ${baseUrl}/about`,
+    `- Projects index: ${baseUrl}/projects`,
     "",
     "## AEO & GEO (AI SEO Keywords & Entities)",
     ...(metadata.aiTopics || []).map((t) => `- ${t}`),
@@ -25,7 +30,7 @@ export async function GET() {
       .filter((p) => p.isVisible)
       .map(
         (p) =>
-          `- **${p.title}** (${p.category || "Applied AI"} · ${p.projectStatus}): ${p.shortDescription} | Stack: ${p.technologies.join(", ")}${p.githubUrl ? ` | GitHub: ${p.githubUrl}` : ""}${p.liveUrl ? ` | Live: ${p.liveUrl}` : ""}`
+          `- **${p.title}** (${p.category || "Applied AI"} · ${p.projectStatus}): ${p.shortDescription} | Details: ${baseUrl}/projects/${p.slug} | Stack: ${p.technologies.join(", ")}${p.githubUrl ? ` | GitHub: ${p.githubUrl}` : ""}${p.liveUrl ? ` | Live: ${p.liveUrl}` : ""}`
       ),
     "",
     "## Technical Stack",

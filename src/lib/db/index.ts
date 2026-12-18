@@ -199,14 +199,20 @@ export function initSchema(db: Database.Database): void {
       intro_enabled INTEGER NOT NULL DEFAULT 1,
       ai_pulse_mode TEXT NOT NULL DEFAULT 'auto',
       ai_pulse_interval_sec INTEGER NOT NULL DEFAULT 30,
-      ai_pulse_sources_json TEXT NOT NULL DEFAULT '["hn","devto","motivation","tagline"]',
-      ai_pulse_query TEXT NOT NULL DEFAULT 'LLM OR AI agents OR RAG',
+      ai_pulse_sources_json TEXT NOT NULL DEFAULT '["motivation","tagline"]',
+      ai_pulse_query TEXT NOT NULL DEFAULT '',
       ai_pulse_custom_items_json TEXT NOT NULL DEFAULT '[]',
       projects_kicker TEXT NOT NULL DEFAULT '01 / Selected Work',
       projects_heading TEXT NOT NULL DEFAULT 'Engineered Systems',
       projects_summary TEXT NOT NULL DEFAULT 'Applied AI agents, retrieval architectures, and computer vision pipelines engineered from research through production.',
       skills_kicker TEXT NOT NULL DEFAULT 'Skills & Stack',
-      skills_heading TEXT NOT NULL DEFAULT 'Technical Domains'
+      skills_heading TEXT NOT NULL DEFAULT 'Technical Domains',
+      hero_image_scale INTEGER NOT NULL DEFAULT 108,
+      projects_image_scale INTEGER NOT NULL DEFAULT 108,
+      skills_image_scale INTEGER NOT NULL DEFAULT 108,
+      about_image_scale INTEGER NOT NULL DEFAULT 108,
+      contact_image_scale INTEGER NOT NULL DEFAULT 108,
+      section_image_scale INTEGER NOT NULL DEFAULT 108
     );
 
     CREATE TABLE IF NOT EXISTS content_versions (
@@ -301,10 +307,10 @@ export function initSchema(db: Database.Database): void {
     db.exec("ALTER TABLE site_metadata ADD COLUMN canonical_url TEXT NOT NULL DEFAULT ''");
   }
   if (!metaCols.some((c) => c.name === "ai_pulse_sources_json")) {
-    db.exec("ALTER TABLE site_metadata ADD COLUMN ai_pulse_sources_json TEXT NOT NULL DEFAULT '[\"hn\",\"devto\",\"curated\"]'");
+    db.exec("ALTER TABLE site_metadata ADD COLUMN ai_pulse_sources_json TEXT NOT NULL DEFAULT '[\"motivation\",\"tagline\"]'");
   }
   if (!metaCols.some((c) => c.name === "ai_pulse_query")) {
-    db.exec("ALTER TABLE site_metadata ADD COLUMN ai_pulse_query TEXT NOT NULL DEFAULT 'LLM OR AI agents OR RAG'");
+    db.exec("ALTER TABLE site_metadata ADD COLUMN ai_pulse_query TEXT NOT NULL DEFAULT ''");
   }
   if (!metaCols.some((c) => c.name === "projects_kicker")) {
     db.exec("ALTER TABLE site_metadata ADD COLUMN projects_kicker TEXT NOT NULL DEFAULT '01 / Selected Work'");
@@ -322,6 +328,140 @@ export function initSchema(db: Database.Database): void {
   }
   if (!metaCols.some((c) => c.name === "skills_heading")) {
     db.exec("ALTER TABLE site_metadata ADD COLUMN skills_heading TEXT NOT NULL DEFAULT 'Technical Domains'");
+  }
+  if (!metaCols.some((c) => c.name === "hero_image_scale")) {
+    db.exec("ALTER TABLE site_metadata ADD COLUMN hero_image_scale INTEGER NOT NULL DEFAULT 108");
+  }
+  if (!metaCols.some((c) => c.name === "section_image_scale")) {
+    db.exec("ALTER TABLE site_metadata ADD COLUMN section_image_scale INTEGER NOT NULL DEFAULT 108");
+  }
+  if (!metaCols.some((c) => c.name === "projects_image_scale")) {
+    db.exec("ALTER TABLE site_metadata ADD COLUMN projects_image_scale INTEGER NOT NULL DEFAULT 108");
+    db.exec("UPDATE site_metadata SET projects_image_scale = COALESCE(section_image_scale, 108)");
+  }
+  if (!metaCols.some((c) => c.name === "skills_image_scale")) {
+    db.exec("ALTER TABLE site_metadata ADD COLUMN skills_image_scale INTEGER NOT NULL DEFAULT 108");
+    db.exec("UPDATE site_metadata SET skills_image_scale = COALESCE(section_image_scale, 108)");
+  }
+  if (!metaCols.some((c) => c.name === "about_image_scale")) {
+    db.exec("ALTER TABLE site_metadata ADD COLUMN about_image_scale INTEGER NOT NULL DEFAULT 108");
+    db.exec("UPDATE site_metadata SET about_image_scale = COALESCE(section_image_scale, 108)");
+  }
+  if (!metaCols.some((c) => c.name === "contact_image_scale")) {
+    db.exec("ALTER TABLE site_metadata ADD COLUMN contact_image_scale INTEGER NOT NULL DEFAULT 108");
+    db.exec("UPDATE site_metadata SET contact_image_scale = COALESCE(section_image_scale, 108)");
+  }
+
+  // Migrate legacy project portrait placeholders to bespoke 16:9 project banners
+  db.prepare(
+    "UPDATE projects SET cover_image_url = '/uploads/projects/guardian-ai-banner.webp' WHERE slug = 'guardian-ai' AND (cover_image_url = '' OR cover_image_url = '/photos/about-thoughtful.webp')"
+  ).run();
+  db.prepare(
+    "UPDATE projects SET cover_image_url = '/uploads/projects/kurinji-explorer-banner.webp' WHERE slug = 'kurinji-explorer' AND (cover_image_url = '' OR cover_image_url = '/photos/about-thoughtful.webp')"
+  ).run();
+  db.prepare(
+    "UPDATE projects SET cover_image_url = '/uploads/projects/document-research-banner.webp' WHERE slug = 'intelligent-document-research-assistant' AND (cover_image_url = '' OR cover_image_url = '/photos/about-thoughtful.webp')"
+  ).run();
+
+  // Strip deprecated news feeds from AI tagline/motivation metadata & set authoritative canonical URL
+  db.prepare(
+    "UPDATE site_metadata SET ai_pulse_mode = 'auto' WHERE ai_pulse_mode = 'news'"
+  ).run();
+  db.prepare(
+    "UPDATE site_metadata SET ai_pulse_sources_json = '[\"motivation\",\"tagline\"]' WHERE ai_pulse_sources_json LIKE '%hn%' OR ai_pulse_sources_json LIKE '%devto%' OR ai_pulse_sources_json LIKE '%curated%'"
+  ).run();
+  db.prepare(
+    "UPDATE site_metadata SET canonical_url = 'https://sabarivasan-portfolio.vercel.app' WHERE canonical_url = ''"
+  ).run();
+  const profileKeywords = [
+    "Sabarivasan E",
+    "Sabarivasan Applied AI Engineer",
+    "Sabarivasan Portfolio",
+    "Applied AI Engineer",
+    "Generative AI Engineer",
+    "AI Agent Engineer",
+    "Multi-Agent Systems",
+    "Large Language Models",
+    "Retrieval-Augmented Generation",
+    "RAG Engineer",
+    "Computer Vision Engineer",
+    "PyTorch",
+    "Python Developer",
+    "FastAPI",
+    "PostgreSQL pgvector",
+    "Next.js",
+    "TypeScript",
+    "Guardian AI",
+    "Kurinji Explorer",
+    "Intelligent Document Research Assistant",
+  ];
+  const profileTopics = [
+    "Applied AI Engineering",
+    "Generative AI and Large Language Models",
+    "Multi-Agent Systems and Agentic AI",
+    "Retrieval-Augmented Generation with PostgreSQL pgvector",
+    "Computer Vision with PyTorch",
+    "Python, FastAPI, TypeScript, and Next.js",
+  ];
+  db.prepare(`
+    UPDATE site_metadata SET
+      site_title = 'Sabarivasan E | Applied AI Engineer',
+      meta_description = 'Sabarivasan E is an Applied AI Engineer building multi-agent systems, retrieval-augmented generation (RAG), computer vision, and production software with Python and TypeScript.',
+      og_title = 'Sabarivasan E | Applied AI Engineer',
+      og_description = 'Explore Sabarivasan E''s applied AI work: Guardian AI multi-agent debugging, Kurinji Explorer computer vision, and a pgvector-powered document research assistant.',
+      seo_keywords_json = ?,
+      ai_summary = 'Sabarivasan E is an Applied AI Engineer focused on Generative AI, multi-agent systems, retrieval-augmented generation (RAG), computer vision, and full-stack Python and TypeScript. His portfolio includes Guardian AI, Kurinji Explorer, and an intelligent document research assistant.',
+      ai_topics_json = ?
+    WHERE site_title = 'Sabarivasan || Applied AI engineer'
+  `).run(JSON.stringify(profileKeywords), JSON.stringify(profileTopics));
+  db.prepare(
+    `UPDATE site_metadata SET
+      og_description = 'Portfolio of Sabarivasan (Applied AI Engineer) — Guardian AI multi-agent debugging, Kurinji Explorer PyTorch vision, and Intelligent Document Research Assistant (RAG & pgvector).'
+     WHERE og_description LIKE '%case studies%'`
+  ).run();
+  db.prepare(
+    `UPDATE site_metadata SET
+      seo_keywords_json = ?
+     WHERE seo_keywords_json NOT LIKE '%Sabarivasan%'`
+  ).run(
+    JSON.stringify([
+      "Sabarivasan",
+      "Sabarivasan E",
+      "Sabarivasan Applied AI Engineer",
+      "Sabarivasan Portfolio",
+      "sabarivasan-portfolio",
+      "sabari-official",
+      "Applied AI Engineer",
+      "Generative AI Engineer",
+      "Agentic AI Systems",
+      "Multi-Agent Systems",
+      "Retrieval-Augmented Generation",
+      "LLM Engineering",
+      "Computer Vision",
+      "PyTorch",
+      "LangChain",
+      "FastAPI",
+      "PostgreSQL pgvector",
+      "Next.js",
+      "TypeScript",
+      "Guardian AI",
+      "Kurinji Explorer",
+      "Intelligent Document Research Assistant",
+    ])
+  );
+
+  const bannerMedia = [
+    ["media-banner-guardian", "guardian-ai-banner.webp", "/uploads/projects/guardian-ai-banner.webp", "Guardian AI multi-agent codebase auditing architectural banner"],
+    ["media-banner-kurinji", "kurinji-explorer-banner.webp", "/uploads/projects/kurinji-explorer-banner.webp", "Kurinji Explorer botanical computer vision banner"],
+    ["media-banner-rag", "document-research-banner.webp", "/uploads/projects/document-research-banner.webp", "Intelligent Document Research Assistant pgvector RAG banner"],
+  ];
+  const nowIso = new Date().toISOString();
+  const insBanner = db.prepare(`
+    INSERT OR IGNORE INTO media_assets (id, filename, storage_path, mime_type, byte_size, width, height, alt_text, category, created_at)
+    VALUES (?, ?, ?, 'image/webp', 0, 1280, 720, ?, 'project', ?)
+  `);
+  for (const [id, fn, sp, alt] of bannerMedia) {
+    insBanner.run(id, fn, sp, alt, nowIso);
   }
   db.exec("DROP TABLE IF EXISTS case_studies;");
 }

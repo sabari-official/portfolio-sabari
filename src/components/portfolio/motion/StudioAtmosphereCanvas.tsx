@@ -31,7 +31,7 @@ export function StudioAtmosphereCanvas({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -65,7 +65,7 @@ export function StudioAtmosphereCanvas({
     resize();
 
     // Minimalist full-background jittered grid covering entire canvas (not only outer edges)
-    const count = isMobile ? 18 : 28;
+    const count = isMobile ? 24 : 36;
     const cols = isMobile ? 4 : 7;
     const rows = Math.ceil(count / cols);
     const nodes: BinaryNode[] = Array.from({ length: count }, (_, idx) => {
@@ -80,7 +80,7 @@ export function StudioAtmosphereCanvas({
         vy: -0.14 - Math.random() * 0.12,
         bit: idx % 2 === 0 ? "1" : "0",
         isNode: idx % 4 === 0,
-        alpha: (0.16 + Math.random() * 0.16) * Math.min(1.15, intensity),
+        alpha: (0.24 + Math.random() * 0.16) * Math.min(1.15, intensity),
         flipTimer: 70 + Math.random() * 140,
       };
     });
@@ -95,25 +95,27 @@ export function StudioAtmosphereCanvas({
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("resize", resize);
 
-    let last = 0;
+    let last = reduceMotion ? Number.NEGATIVE_INFINITY : 0;
     const frameMs = isMobile ? 65 : 50;
-    const linkDist = isMobile ? 85 : 120;
+    const linkDist = isMobile ? 96 : 126;
 
     const draw = (now: number) => {
-      rafId = requestAnimationFrame(draw);
+      if (!reduceMotion) rafId = requestAnimationFrame(draw);
       if (!isVisible || document.hidden || now - last < frameMs) return;
       last = now;
 
       ctx.clearRect(0, 0, width, height);
-      ctx.font = '500 11px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.font = '500 12px "IBM Plex Mono", ui-monospace, monospace';
 
       // Update positions & draw sparse neural node connections on outer zones
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
-        n.flipTimer -= 1;
-        if (n.flipTimer <= 0) {
+        if (!reduceMotion) {
+          n.x += n.vx;
+          n.y += n.vy;
+          n.flipTimer -= 1;
+        }
+        if (!reduceMotion && n.flipTimer <= 0) {
           n.bit = n.bit === "1" ? "0" : "1";
           n.flipTimer = 80 + Math.random() * 160;
         }
@@ -147,23 +149,30 @@ export function StudioAtmosphereCanvas({
             }
           }
 
-          // Cursor highlight near node on desktop
+          // Cursor highlight near node on desktop + subtle dual crimson/cyan cyber core glow
           const cd = isMobile ? 999 : Math.hypot(n.x - mouseX, n.y - mouseY);
+          const isCyanAccent = i % 8 === 0;
           ctx.fillStyle =
             cd < 160
-              ? `rgba(255, 107, 112, ${Math.min(0.65, effAlpha + 0.28).toFixed(3)})`
-              : `rgba(209, 35, 43, ${effAlpha.toFixed(3)})`;
+              ? `rgba(0, 229, 255, ${Math.min(0.75, effAlpha + 0.34).toFixed(3)})`
+              : isCyanAccent
+                ? `rgba(0, 229, 255, ${(effAlpha * 0.72).toFixed(3)})`
+                : `rgba(209, 35, 43, ${effAlpha.toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, cd < 160 ? 2.4 : 1.9, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = `rgba(244, 241, 234, ${(effAlpha * 0.72).toFixed(3)})`;
+          ctx.fillStyle =
+            i % 9 === 0
+              ? `rgba(0, 229, 255, ${(effAlpha * 0.45).toFixed(3)})`
+              : `rgba(244, 241, 234, ${(effAlpha * 0.72).toFixed(3)})`;
           ctx.fillText(n.bit, n.x, n.y);
         }
       }
     };
 
-    rafId = requestAnimationFrame(draw);
+    if (reduceMotion) draw(performance.now());
+    else rafId = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(rafId);
       observer.disconnect();

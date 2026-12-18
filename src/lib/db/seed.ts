@@ -310,7 +310,7 @@ export function ensureSeeded(db: Database.Database): void {
       JSON.stringify(["Python", "FastAPI", "React", "Docker", "Git", "LLM APIs"]),
       "Modular FastAPI orchestration backend coordinating specialized LLM-driven diagnostic, code-inspection, and test-verification agents inside containerized execution boundaries with a React inspection interface.",
       "Built around structured handoffs between log monitoring, Git history analysis, and sandboxed Docker test runs so proposed repairs are checked against actual test outcomes rather than unverified suggestions.",
-      "/photos/about-thoughtful.webp",
+      "/uploads/projects/guardian-ai-banner.webp",
       JSON.stringify([]),
       "",
       "",
@@ -358,7 +358,7 @@ export function ensureSeeded(db: Database.Database): void {
       JSON.stringify(["Python", "PyTorch", "FastAPI", "React"]),
       "PyTorch image preprocessing and classification inference wrapped in a FastAPI service returning species predictions and linked botanical metadata to a React frontend.",
       "Investigated botanical datasets and foundation model representations to handle fine-grained visual differences across flower morphologies and lighting conditions.",
-      "/photos/about-thoughtful.webp",
+      "/uploads/projects/kurinji-explorer-banner.webp",
       JSON.stringify([]),
       "",
       "",
@@ -406,7 +406,7 @@ export function ensureSeeded(db: Database.Database): void {
       JSON.stringify(["Python", "FastAPI", "LangChain", "PostgreSQL", "pgvector", "React"]),
       "Ingestion and chunking worker writing embeddings into PostgreSQL/pgvector, queried by a FastAPI + LangChain semantic retrieval layer that assembles grounded prompts for LLM generation.",
       "Focused on chunking boundaries, vector similarity retrieval quality, and prompt context assembly so responses stay anchored to the uploaded source material.",
-      "/photos/about-thoughtful.webp",
+      "/uploads/projects/document-research-banner.webp",
       JSON.stringify([]),
       "",
       "",
@@ -537,31 +537,68 @@ export function ensureSeeded(db: Database.Database): void {
     });
 
     db.prepare(
-      "INSERT INTO site_metadata (id, status, site_title, meta_description, og_title, og_description, intro_enabled) VALUES (?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO site_metadata (id, status, site_title, meta_description, og_title, og_description, seo_keywords_json, ai_summary, ai_topics_json, canonical_url, intro_enabled, ai_pulse_mode, ai_pulse_sources_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).run(
       `meta-${status}`,
       status,
-      "Sabarivasan || Applied AI engineer",
-      "Applied AI engineer. Personal portfolio of Sabarivasan covering Applied AI, LLMs, RAG, Agentic Systems, Computer Vision, and Full-Stack Engineering.",
-      "Sabarivasan || Applied AI engineer",
-      "Applied AI & Software Engineering portfolio featuring Guardian AI, Kurinji Explorer, and Intelligent Document Research Assistant.",
-      1
+      "Sabarivasan E | Applied AI Engineer",
+      "Sabarivasan E is an Applied AI Engineer building multi-agent systems, retrieval-augmented generation (RAG), computer vision, and production software with Python and TypeScript.",
+      "Sabarivasan E | Applied AI Engineer",
+      "Explore Sabarivasan E's applied AI work: Guardian AI multi-agent debugging, Kurinji Explorer computer vision, and a pgvector-powered document research assistant.",
+      JSON.stringify([
+        "Sabarivasan E",
+        "Sabarivasan Applied AI Engineer",
+        "Sabarivasan Portfolio",
+        "Applied AI Engineer",
+        "Generative AI Engineer",
+        "AI Agent Engineer",
+        "Multi-Agent Systems",
+        "Large Language Models",
+        "Retrieval-Augmented Generation",
+        "RAG Engineer",
+        "Computer Vision Engineer",
+        "PyTorch",
+        "Python Developer",
+        "FastAPI",
+        "PostgreSQL pgvector",
+        "Next.js",
+        "TypeScript",
+        "Guardian AI",
+        "Kurinji Explorer",
+        "Intelligent Document Research Assistant"
+      ]),
+      "Sabarivasan E is an Applied AI Engineer focused on Generative AI, multi-agent systems, retrieval-augmented generation (RAG), computer vision, and full-stack Python and TypeScript. His portfolio includes Guardian AI, Kurinji Explorer, and an intelligent document research assistant.",
+      JSON.stringify([
+        "Applied AI Engineering",
+        "Generative AI and Large Language Models",
+        "Multi-Agent Systems and Agentic AI",
+        "Retrieval-Augmented Generation with PostgreSQL pgvector",
+        "Computer Vision with PyTorch",
+        "Python, FastAPI, TypeScript, and Next.js"
+      ]),
+      "https://sabarivasan-portfolio.vercel.app",
+      1,
+      "auto",
+      JSON.stringify(["motivation", "tagline"])
     );
   }
 
-  // Register processed personal portraits in media_assets so Media Library tracks their usage
+  // Register processed personal portraits & project banners in media_assets so Media Library tracks their usage
   const photoAssets = [
-    { id: "media-hero-portrait", name: "hero-portrait.webp", path: "/photos/hero-portrait.webp", w: 854, h: 1282, alt: "Red rim-lit studio cutout portrait of Sabarivasan with arms crossed" },
-    { id: "media-about-thoughtful", name: "about-thoughtful.webp", path: "/photos/about-thoughtful.webp", w: 815, h: 1382, alt: "Cinematic portrait of Sabarivasan with crimson accents for Projects showcase" },
-    { id: "media-lab-sleeve-roll", name: "lab-sleeve-roll.webp", path: "/photos/lab-sleeve-roll.webp", w: 1022, h: 1290, alt: "Seated cutout of Sabarivasan atop the Skills matrix plinth" },
-    { id: "media-skills-downward", name: "skills-downward.webp", path: "/photos/skills-downward.webp", w: 667, h: 1439, alt: "Wall-leaning cutout of Sabarivasan sliding along the right edge of About" },
-    { id: "media-contact-point", name: "contact-point.webp", path: "/photos/contact-point.webp", w: 875, h: 1314, alt: "Seated cutout of Sabarivasan on stool facing direct contact channels" },
+    { id: "media-hero-portrait", name: "hero-portrait.webp", path: "/photos/hero-portrait.webp", w: 854, h: 1282, alt: "Red rim-lit studio cutout portrait of Sabarivasan with arms crossed", cat: "portrait" },
+    { id: "media-about-thoughtful", name: "about-thoughtful.webp", path: "/photos/about-thoughtful.webp", w: 815, h: 1382, alt: "Cinematic portrait of Sabarivasan with crimson accents for Projects showcase", cat: "portrait" },
+    { id: "media-lab-sleeve-roll", name: "lab-sleeve-roll.webp", path: "/photos/lab-sleeve-roll.webp", w: 1022, h: 1290, alt: "Seated cutout of Sabarivasan atop the Skills matrix plinth", cat: "portrait" },
+    { id: "media-skills-downward", name: "skills-downward.webp", path: "/photos/skills-downward.webp", w: 667, h: 1439, alt: "Wall-leaning cutout of Sabarivasan sliding along the right edge of About", cat: "portrait" },
+    { id: "media-contact-point", name: "contact-point.webp", path: "/photos/contact-point.webp", w: 875, h: 1314, alt: "Seated cutout of Sabarivasan on stool facing direct contact channels", cat: "portrait" },
+    { id: "media-banner-guardian", name: "guardian-ai-banner.webp", path: "/uploads/projects/guardian-ai-banner.webp", w: 1280, h: 720, alt: "Guardian AI multi-agent codebase auditing architectural banner", cat: "project" },
+    { id: "media-banner-kurinji", name: "kurinji-explorer-banner.webp", path: "/uploads/projects/kurinji-explorer-banner.webp", w: 1280, h: 720, alt: "Kurinji Explorer botanical computer vision banner", cat: "project" },
+    { id: "media-banner-rag", name: "document-research-banner.webp", path: "/uploads/projects/document-research-banner.webp", w: 1280, h: 720, alt: "Intelligent Document Research Assistant pgvector RAG banner", cat: "project" },
   ];
   const insertMedia = db.prepare(`
     INSERT INTO media_assets (id, filename, storage_path, mime_type, byte_size, width, height, alt_text, category, created_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
   for (const p of photoAssets) {
-    insertMedia.run(p.id, p.name, p.path, "image/webp", 0, p.w, p.h, p.alt, "portrait", now);
+    insertMedia.run(p.id, p.name, p.path, "image/webp", 0, p.w, p.h, p.alt, p.cat, now);
   }
 }

@@ -19,7 +19,7 @@ export function ProjectsSection({
   totalWorkCount,
 }: ProjectsSectionProps) {
   const projectsPhoto = profile.projectsPhotoPath || "/photos/about-thoughtful.webp";
-  const kicker = metadata?.projectsKicker || "01 / Selected Work";
+  const kicker = metadata?.projectsKicker || "Selected Work";
   const heading = metadata?.projectsHeading || "Engineered Systems";
   const summary =
     metadata?.projectsSummary ||
@@ -128,19 +128,16 @@ export function ProjectsSection({
                 focalPosition="50% 100%"
                 revealDirection="iris-wipe"
                 maskBottom={false}
+                scalePct={metadata?.projectsImageScale ?? metadata?.sectionImageScale ?? 108}
                 className="h-[340px] w-[240px] lg:h-[385px] lg:w-[270px]"
               />
             </div>
 
             <div className="relative z-10 overflow-hidden rounded-2xl border border-[#262830] border-t-2 border-t-[#D1232B] bg-[#141519] p-6 shadow-[0_-14px_30px_rgba(209,35,43,0.16)]">
-              <div className="flex items-center justify-between gap-2">
+              <div>
                 <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#FF6B70]">
                   {kicker}
                 </p>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38B87C]/35 bg-[#38B87C]/10 px-2.5 py-0.5 font-mono-tech text-[10px] text-[#38B87C]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#38B87C]" aria-hidden="true" />
-                  {mainProjects.length} Active
-                </span>
               </div>
 
               <h2 className="font-display mt-2 text-2xl font-bold leading-tight tracking-tight text-[#F4F1EA] lg:text-[1.75rem]">
@@ -178,18 +175,13 @@ export function ProjectsSection({
 
         {/* Mobile View (< 768px): Enhanced editorial stacked deck (NO personal portrait on mobile Projects) */}
         <div className="flex flex-col gap-5 md:hidden">
-          <div className="flex items-end justify-between gap-3 rounded-2xl border border-[#262830] border-l-2 border-l-[#D1232B] bg-[#141519] px-4 py-4">
-            <div>
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#FF6B70]">
-                {kicker}
-              </p>
-              <h2 className="font-display mt-1 text-2xl font-bold tracking-tight text-[#F4F1EA]">
-                {heading}
-              </h2>
-            </div>
-            <span className="rounded-full border border-[#2D303B] bg-[#0B0B0D] px-2.5 py-1 font-mono-tech text-[10px] text-[#A6A39B]">
-              {mainProjects.length} Featured
-            </span>
+          <div className="rounded-2xl border border-[#262830] border-l-2 border-l-[#D1232B] bg-[#141519] px-4 py-4">
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#FF6B70]">
+              {kicker}
+            </p>
+            <h2 className="font-display mt-1 text-2xl font-bold tracking-tight text-[#F4F1EA]">
+              {heading}
+            </h2>
           </div>
 
           <div className="flex flex-col gap-4">
@@ -241,9 +233,8 @@ export function ProjectsSection({
                 <div className="grid grid-cols-2 gap-2 border-t border-[#222530] pt-3">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className={`inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#D1232B] px-3 py-2 text-xs font-semibold text-white ${
-                      !project.githubUrl && !project.liveUrl ? "col-span-2" : ""
-                    }`}
+                    className={`inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#D1232B] px-3 py-2 text-xs font-semibold text-white ${!project.githubUrl && !project.liveUrl ? "col-span-2" : ""
+                      }`}
                   >
                     Open Project -&gt;
                   </Link>

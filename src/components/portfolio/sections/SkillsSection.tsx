@@ -57,6 +57,7 @@ export function SkillsSection({
                 focalPosition="50% 100%"
                 revealDirection="drop-settle"
                 maskBottom={false}
+                scalePct={metadata?.skillsImageScale ?? metadata?.sectionImageScale ?? 108}
                 className="h-[220px] w-[195px] lg:h-[250px] lg:w-[220px]"
               />
             </div>
@@ -145,18 +146,13 @@ export function SkillsSection({
 
         {/* Mobile View (< 768px): Open Canvas Header + Slow Continuous Marquee + Domain Badges */}
         <div className="flex flex-col gap-5 md:hidden">
-          <div className="flex items-end justify-between gap-2 border-l-2 border-[#D1232B] pl-3.5">
-            <div>
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#FF6B70]">
-                {kicker}
-              </p>
-              <h2 className="font-display mt-1 text-2xl font-bold tracking-tight text-[#F4F1EA]">
-                {heading}
-              </h2>
-            </div>
-            <span className="rounded-full border border-[#2D303B] bg-[#0B0B0D] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#A6A39B]">
-              {flatSkills.length} Tools
-            </span>
+          <div className="border-l-2 border-[#D1232B] pl-3.5">
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#FF6B70]">
+              {kicker}
+            </p>
+            <h2 className="font-display mt-1 text-2xl font-bold tracking-tight text-[#F4F1EA]">
+              {heading}
+            </h2>
           </div>
 
           {/* Open-Canvas Slow Auto-Scrolling Marquee Rows */}

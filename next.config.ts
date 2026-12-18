@@ -14,7 +14,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
-      "connect-src 'self' https://hn.algolia.com https://dev.to",
+      "connect-src 'self'",
       "media-src 'self' blob:",
       "frame-ancestors 'self'",
     ].join("; "),

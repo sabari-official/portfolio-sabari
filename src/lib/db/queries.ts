@@ -232,13 +232,15 @@ export function getPortfolioSnapshot(mode: PublishStatus = "published"): Portfol
     ]),
     canonicalUrl: String(mRow.canonical_url || ""),
     introEnabled: Boolean(mRow.intro_enabled),
-    aiPulseMode: (String(mRow.ai_pulse_mode || "auto") as SiteMetadata["aiPulseMode"]),
+    aiPulseMode: (["motivation", "tagline", "custom"].includes(String(mRow.ai_pulse_mode))
+      ? String(mRow.ai_pulse_mode)
+      : "auto") as SiteMetadata["aiPulseMode"],
     aiPulseIntervalSec: Number(mRow.ai_pulse_interval_sec ?? 30),
     aiPulseSources: parseJson<string[]>(
-      String(mRow.ai_pulse_sources_json || '["hn","devto","motivation","tagline"]'),
-      ["hn", "devto", "motivation", "tagline"]
-    ),
-    aiPulseQuery: String(mRow.ai_pulse_query || "LLM OR AI agents OR RAG"),
+      String(mRow.ai_pulse_sources_json || '["motivation","tagline"]'),
+      ["motivation", "tagline"]
+    ).filter((s) => s === "motivation" || s === "tagline"),
+    aiPulseQuery: String(mRow.ai_pulse_query || ""),
     aiPulseCustomItems: parseJson<string[]>(String(mRow.ai_pulse_custom_items_json || "[]"), []),
     projectsKicker: String(mRow.projects_kicker || "01 / Selected Work"),
     projectsHeading: String(mRow.projects_heading || "Engineered Systems"),
@@ -248,6 +250,12 @@ export function getPortfolioSnapshot(mode: PublishStatus = "published"): Portfol
     ),
     skillsKicker: String(mRow.skills_kicker || "Skills & Stack"),
     skillsHeading: String(mRow.skills_heading || "Technical Domains"),
+    heroImageScale: Number(mRow.hero_image_scale ?? 108),
+    projectsImageScale: Number(mRow.projects_image_scale ?? mRow.section_image_scale ?? 108),
+    skillsImageScale: Number(mRow.skills_image_scale ?? mRow.section_image_scale ?? 108),
+    aboutImageScale: Number(mRow.about_image_scale ?? mRow.section_image_scale ?? 108),
+    contactImageScale: Number(mRow.contact_image_scale ?? mRow.section_image_scale ?? 108),
+    sectionImageScale: Number(mRow.section_image_scale ?? 108),
   };
 
   return {
@@ -585,7 +593,9 @@ export function publishAllDraftToLive(): void {
         intro_enabled = ?, ai_pulse_mode = ?, ai_pulse_interval_sec = ?,
         ai_pulse_sources_json = ?, ai_pulse_query = ?, ai_pulse_custom_items_json = ?,
         projects_kicker = ?, projects_heading = ?, projects_summary = ?,
-        skills_kicker = ?, skills_heading = ?
+        skills_kicker = ?, skills_heading = ?, hero_image_scale = ?,
+        projects_image_scale = ?, skills_image_scale = ?, about_image_scale = ?, contact_image_scale = ?,
+        section_image_scale = ?
       WHERE status = 'published'
     `).run(
       draft.metadata.siteTitle,
@@ -599,14 +609,20 @@ export function publishAllDraftToLive(): void {
       draft.metadata.introEnabled ? 1 : 0,
       draft.metadata.aiPulseMode || "auto",
       draft.metadata.aiPulseIntervalSec ?? 30,
-      JSON.stringify(draft.metadata.aiPulseSources || ["hn", "devto", "motivation", "tagline"]),
-      draft.metadata.aiPulseQuery || "LLM OR AI agents OR RAG",
+      JSON.stringify(draft.metadata.aiPulseSources || ["motivation", "tagline"]),
+      draft.metadata.aiPulseQuery || "",
       JSON.stringify(draft.metadata.aiPulseCustomItems || []),
       draft.metadata.projectsKicker || "01 / Selected Work",
       draft.metadata.projectsHeading || "Engineered Systems",
       draft.metadata.projectsSummary || "",
       draft.metadata.skillsKicker || "Skills & Stack",
-      draft.metadata.skillsHeading || "Technical Domains"
+      draft.metadata.skillsHeading || "Technical Domains",
+      draft.metadata.heroImageScale ?? 108,
+      draft.metadata.projectsImageScale ?? draft.metadata.sectionImageScale ?? 108,
+      draft.metadata.skillsImageScale ?? draft.metadata.sectionImageScale ?? 108,
+      draft.metadata.aboutImageScale ?? draft.metadata.sectionImageScale ?? 108,
+      draft.metadata.contactImageScale ?? draft.metadata.sectionImageScale ?? 108,
+      draft.metadata.sectionImageScale ?? 108
     );
   });
 

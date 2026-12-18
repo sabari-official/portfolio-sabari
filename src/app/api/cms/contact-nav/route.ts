@@ -65,7 +65,9 @@ export async function PUT(req: NextRequest) {
         intro_enabled=?, ai_pulse_mode=?, ai_pulse_interval_sec=?,
         ai_pulse_sources_json=?, ai_pulse_query=?, ai_pulse_custom_items_json=?,
         projects_kicker=?, projects_heading=?, projects_summary=?,
-        skills_kicker=?, skills_heading=?
+        skills_kicker=?, skills_heading=?, hero_image_scale=?,
+        projects_image_scale=?, skills_image_scale=?, about_image_scale=?, contact_image_scale=?,
+        section_image_scale=?
       WHERE status='draft'
     `).run(
       m.siteTitle,
@@ -79,14 +81,20 @@ export async function PUT(req: NextRequest) {
       m.introEnabled ? 1 : 0,
       m.aiPulseMode,
       m.aiPulseIntervalSec,
-      JSON.stringify(m.aiPulseSources || ["hn", "devto", "motivation", "tagline"]),
-      m.aiPulseQuery || "LLM OR AI agents OR RAG",
+      JSON.stringify(m.aiPulseSources || ["motivation", "tagline"]),
+      m.aiPulseQuery || "",
       JSON.stringify(m.aiPulseCustomItems),
       m.projectsKicker,
       m.projectsHeading,
       m.projectsSummary,
       m.skillsKicker,
-      m.skillsHeading
+      m.skillsHeading,
+      m.heroImageScale,
+      m.projectsImageScale,
+      m.skillsImageScale,
+      m.aboutImageScale,
+      m.contactImageScale,
+      m.sectionImageScale
     );
   }
 
@@ -114,7 +122,9 @@ export async function PUT(req: NextRequest) {
           intro_enabled=?, ai_pulse_mode=?, ai_pulse_interval_sec=?,
           ai_pulse_sources_json=?, ai_pulse_query=?, ai_pulse_custom_items_json=?,
           projects_kicker=?, projects_heading=?, projects_summary=?,
-          skills_kicker=?, skills_heading=?
+          skills_kicker=?, skills_heading=?, hero_image_scale=?,
+          projects_image_scale=?, skills_image_scale=?, about_image_scale=?, contact_image_scale=?,
+          section_image_scale=?
         WHERE status='draft'
       `).run(
         metadata.siteTitle,
@@ -128,14 +138,20 @@ export async function PUT(req: NextRequest) {
         metadata.introEnabled ? 1 : 0,
         metadata.aiPulseMode,
         metadata.aiPulseIntervalSec,
-        JSON.stringify(metadata.aiPulseSources || ["hn", "devto", "motivation", "tagline"]),
-        metadata.aiPulseQuery || "LLM OR AI agents OR RAG",
+        JSON.stringify(metadata.aiPulseSources || ["motivation", "tagline"]),
+        metadata.aiPulseQuery || "",
         JSON.stringify(metadata.aiPulseCustomItems),
         metadata.projectsKicker,
         metadata.projectsHeading,
         metadata.projectsSummary,
         metadata.skillsKicker,
-        metadata.skillsHeading
+        metadata.skillsHeading,
+        metadata.heroImageScale,
+        metadata.projectsImageScale,
+        metadata.skillsImageScale,
+        metadata.aboutImageScale,
+        metadata.contactImageScale,
+        metadata.sectionImageScale
       );
     });
     tx();

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "@/app/studio/studio-theme.css";
-import { fetchLiveAiPulseWithFallback } from "@/lib/ai-pulse-client";
 import type {
   ContentVersionRecord,
   MediaAsset,
@@ -15,7 +14,7 @@ import { LivePreviewPane } from "./preview/LivePreviewPane";
 import { MediaLibraryManager } from "./editors/MediaLibraryManager";
 import { ProjectsManager } from "./editors/ProjectsManager";
 import { SkillsManager } from "./editors/SkillsManager";
-import { TechLogoBadge } from "../portfolio/shared/TechLogoBadge";
+import { TechLogoBadge } from "@/components/portfolio/shared/TechLogoBadge";
 
 interface StudioWorkspaceProps {
   adminEmail: string;
@@ -131,6 +130,54 @@ function StudioModuleIcon({ id }: { id: StudioSection }) {
         </svg>
       );
   }
+}
+
+function PortraitScaleControl({
+  id,
+  label,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <div className="rounded-xl border border-[#222530] bg-[#090A0E] p-3.5">
+      <div className="flex items-center justify-between gap-3 text-xs">
+        <label htmlFor={id} className="text-[#E6E3DC]">{label}</label>
+        <span className="shrink-0 font-mono-tech text-[#FF8A8E]">{value}%</span>
+      </div>
+      <input
+        id={id}
+        type="range"
+        min={75}
+        max={135}
+        step={1}
+        value={value}
+        onChange={(event) => onChange(Number(event.target.value))}
+        className="mt-2.5 w-full accent-[#D1232B]"
+      />
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {[90, 100, 108, 120, 130].map((preset) => (
+          <button
+            key={preset}
+            type="button"
+            onClick={() => onChange(preset)}
+            aria-pressed={value === preset}
+            className={`min-h-[28px] rounded-md border px-2 font-mono-tech text-[10px] ${
+              value === preset
+                ? "border-[#D1232B] bg-[#D1232B]/20 text-white"
+                : "border-[#252834] text-[#8A8780] hover:text-[#F4F1EA]"
+            }`}
+          >
+            {preset}%
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function StudioWorkspace({
@@ -263,34 +310,6 @@ export function StudioWorkspace({
   const [seoKwInput, setSeoKwInput] = useState("");
   const [aiTopicInput, setAiTopicInput] = useState("");
 
-  // Live AI Signal Wire inspector inside Nav & AI Feed
-  const [aiFeedPreviewItems, setAiFeedPreviewItems] = useState<
-    Array<{ id: string; label: string; title: string; url: string; sourceName: string }>
-  >([]);
-  const [aiFeedSourcesSummary, setAiFeedSourcesSummary] = useState<
-    Array<{ id: string; name: string; enabled: boolean; count: number; endpoint: string }>
-  >([]);
-  const [loadingAiFeed, setLoadingAiFeed] = useState(false);
-
-  const refreshAiFeedPreview = useCallback(
-    async (forceRefresh = false) => {
-      setLoadingAiFeed(true);
-      try {
-        const mode = draft.metadata.aiPulseMode || "auto";
-        const sources = draft.metadata.aiPulseSources || ["hn", "devto", "motivation", "tagline"];
-        const data = await fetchLiveAiPulseWithFallback(mode, sources, forceRefresh);
-        setAiFeedPreviewItems(data.items);
-        setAiFeedSourcesSummary(data.sourcesSummary);
-        if (forceRefresh) reportStatus("Refreshed AI Wire live sources", 10);
-      } catch {
-        setStatusMsg("AI feed preview offline");
-      } finally {
-        setLoadingAiFeed(false);
-      }
-    },
-    [draft.metadata.aiPulseMode, draft.metadata.aiPulseSources, reportStatus]
-  );
-
   const handleSaveSectionMetadata = async (label: string) => {
     setSavingState("saving");
     try {
@@ -313,12 +332,6 @@ export function StudioWorkspace({
       setStatusMsg("Save paused — server unreachable");
     }
   };
-
-  useEffect(() => {
-    if (section === "navigation") {
-      void refreshAiFeedPreview(false);
-    }
-  }, [section, refreshAiFeedPreview]);
 
   // Track latest draft in ref for fast non-blocking autosave
   const profileDirtyRef = useRef(false);
@@ -663,7 +676,7 @@ export function StudioWorkspace({
         if (autoPublish) await handlePublishLaunch(true);
         else {
           setSavingState("saved");
-          reportStatus("Saved Navigation, SEO & AI Feed", 15);
+          reportStatus("Saved Navigation, SEO & AI Editorial", 15);
         }
       } else {
         setSavingState("error");
@@ -746,7 +759,7 @@ export function StudioWorkspace({
     { id: "experience", label: "Background", count: draft.experiences.length },
     { id: "contact", label: "Contact & Links", count: draft.contact.otherLinks.length },
     { id: "media", label: "Media Library", count: media.length },
-    { id: "navigation", label: "Nav & AI Feed" },
+    { id: "navigation", label: "Navigation & Editorial" },
     { id: "versions", label: "History", count: versions.length },
   ];
 
@@ -1065,7 +1078,7 @@ export function StudioWorkspace({
                           AI FEED -&gt;
                         </p>
                         <p className="mt-1 truncate font-mono-tech text-xs font-bold uppercase text-[#FF6B70]">
-                          {draft.metadata.aiPulseMode} · {draft.metadata.aiPulseIntervalSec}s
+                          Tech / AI lines · 60s
                         </p>
                       </button>
                     </div>
@@ -1808,11 +1821,185 @@ export function StudioWorkspace({
               )}
 
               {section === "media" && (
-                <MediaLibraryManager
-                  media={media}
-                  onRefresh={refreshAll}
-                  onStatus={reportStatus}
-                />
+                <div className="flex flex-col gap-4">
+                  <div className="studio-cyber-card flex flex-col gap-3 rounded-2xl p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#FF6B70]">
+                          07 · Portrait Display Scale
+                        </p>
+                        <h3 className="font-cyber text-base font-bold text-[#F4F1EA]">
+                          Site Portrait &amp; Image Size Controls
+                        </h3>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void handleSaveSectionMetadata("Image sizes")}
+                        className="min-h-[34px] rounded-xl bg-gradient-to-r from-[#D1232B] to-[#A6171E] px-3.5 text-xs font-semibold text-white"
+                      >
+                        Save Image Sizes
+                      </button>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="rounded-xl border border-[#222530] bg-[#090A0E] p-3.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <label htmlFor="hero-img-scale" className="text-[#E6E3DC]">
+                            Hero Portrait Size
+                          </label>
+                          <span className="font-mono-tech text-[#FF8A8E]">
+                            {draft.metadata.heroImageScale ?? 108}%
+                          </span>
+                        </div>
+                        <input
+                          id="hero-img-scale"
+                          type="range"
+                          min={75}
+                          max={135}
+                          step={1}
+                          value={draft.metadata.heroImageScale ?? 108}
+                          onChange={(e) =>
+                            setDraft({
+                              ...draft,
+                              metadata: {
+                                ...draft.metadata,
+                                heroImageScale: Number(e.target.value),
+                              },
+                            })
+                          }
+                          className="mt-2.5 w-full accent-[#D1232B]"
+                        />
+                        <div className="mt-2 flex gap-1.5">
+                          {[95, 108, 120, 130].map((pct) => (
+                            <button
+                              key={pct}
+                              type="button"
+                              onClick={() =>
+                                setDraft({
+                                  ...draft,
+                                  metadata: { ...draft.metadata, heroImageScale: pct },
+                                })
+                              }
+                              className={`rounded-md border px-2 py-0.5 font-mono-tech text-[10px] ${
+                                (draft.metadata.heroImageScale ?? 108) === pct
+                                  ? "border-[#D1232B] bg-[#D1232B]/20 text-white"
+                                  : "border-[#252834] text-[#8A8780]"
+                              }`}
+                            >
+                              {pct}%
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-[#222530] bg-[#090A0E] p-3.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <label htmlFor="section-img-scale" className="text-[#E6E3DC]">
+                            Set All Section Portraits
+                          </label>
+                          <span className="font-mono-tech text-[#FF8A8E]">
+                            {draft.metadata.sectionImageScale ?? 108}%
+                          </span>
+                        </div>
+                        <input
+                          id="section-img-scale"
+                          type="range"
+                          min={75}
+                          max={135}
+                          step={1}
+                          value={draft.metadata.sectionImageScale ?? 108}
+                          onChange={(e) =>
+                            setDraft({
+                              ...draft,
+                              metadata: {
+                                ...draft.metadata,
+                                sectionImageScale: Number(e.target.value),
+                                projectsImageScale: Number(e.target.value),
+                                skillsImageScale: Number(e.target.value),
+                                aboutImageScale: Number(e.target.value),
+                                contactImageScale: Number(e.target.value),
+                              },
+                            })
+                          }
+                          className="mt-2.5 w-full accent-[#D1232B]"
+                        />
+                        <div className="mt-2 flex gap-1.5">
+                          {[95, 108, 120, 130].map((pct) => (
+                            <button
+                              key={pct}
+                              type="button"
+                              onClick={() =>
+                                setDraft({
+                                  ...draft,
+                                  metadata: {
+                                    ...draft.metadata,
+                                    sectionImageScale: pct,
+                                    projectsImageScale: pct,
+                                    skillsImageScale: pct,
+                                    aboutImageScale: pct,
+                                    contactImageScale: pct,
+                                  },
+                                })
+                              }
+                              className={`rounded-md border px-2 py-0.5 font-mono-tech text-[10px] ${
+                                (draft.metadata.sectionImageScale ?? 108) === pct
+                                  ? "border-[#D1232B] bg-[#D1232B]/20 text-white"
+                                  : "border-[#252834] text-[#8A8780]"
+                              }`}
+                            >
+                              {pct}%
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                      <PortraitScaleControl
+                        id="projects-img-scale"
+                        label="Projects Portrait"
+                        value={draft.metadata.projectsImageScale ?? draft.metadata.sectionImageScale ?? 108}
+                        onChange={(projectsImageScale) => setDraft({
+                          ...draft,
+                          metadata: { ...draft.metadata, projectsImageScale },
+                        })}
+                      />
+                      <PortraitScaleControl
+                        id="skills-img-scale"
+                        label="Skills Portrait"
+                        value={draft.metadata.skillsImageScale ?? draft.metadata.sectionImageScale ?? 108}
+                        onChange={(skillsImageScale) => setDraft({
+                          ...draft,
+                          metadata: { ...draft.metadata, skillsImageScale },
+                        })}
+                      />
+                      <PortraitScaleControl
+                        id="about-img-scale"
+                        label="About Portrait"
+                        value={draft.metadata.aboutImageScale ?? draft.metadata.sectionImageScale ?? 108}
+                        onChange={(aboutImageScale) => setDraft({
+                          ...draft,
+                          metadata: { ...draft.metadata, aboutImageScale },
+                        })}
+                      />
+                      <PortraitScaleControl
+                        id="contact-img-scale"
+                        label="Contact Portrait"
+                        value={draft.metadata.contactImageScale ?? draft.metadata.sectionImageScale ?? 108}
+                        onChange={(contactImageScale) => setDraft({
+                          ...draft,
+                          metadata: { ...draft.metadata, contactImageScale },
+                        })}
+                      />
+                    </div>
+                  </div>
+
+                  <MediaLibraryManager
+                    media={media}
+                    onRefresh={refreshAll}
+                    onStatus={reportStatus}
+                  />
+                </div>
               )}
 
               {section === "navigation" && (
@@ -1825,7 +2012,7 @@ export function StudioWorkspace({
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#FF6B70]">
-                          08 · HUD Navigation &amp; AI Wire
+                          08 · Navigation &amp; AI Editorial
                         </p>
                         <h2 className="font-cyber text-base font-bold text-[#F4F1EA]">
                           Header Links &amp; Visibility
@@ -2138,213 +2325,30 @@ export function StudioWorkspace({
                     </div>
                   </div>
 
-                  {/* Card 03 // AI Signal Wire Controls, Sources & Live Article Inspector */}
+                  {/* Live technical lines: fetched online, session-deduplicated, never saved */}
                   <div className="studio-cyber-card flex flex-col gap-3.5 rounded-2xl p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#FF6B70]">
-                          AI Signal Wire &amp; Sources
-                        </p>
-                        <h3 className="font-cyber text-base font-bold text-[#F4F1EA]">
-                          Live Tech News, AI Motivation Quotes &amp; AI Taglines
-                        </h3>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => void refreshAiFeedPreview(true)}
-                        disabled={loadingAiFeed}
-                        className="min-h-[32px] rounded-lg border border-[#38B87C]/45 bg-[#38B87C]/12 px-3 font-mono-tech text-[10px] font-semibold text-[#38B87C] hover:bg-[#38B87C]/20"
-                      >
-                        {loadingAiFeed ? "Fetching..." : "Refresh Sources"}
-                      </button>
-                    </div>
-
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <div>
-                        <label className="block text-[11px] text-[#9B9EA8]">Content Feed Mode</label>
-                        <select
-                          value={draft.metadata.aiPulseMode || "auto"}
-                          onChange={(e) =>
-                            setDraft({
-                              ...draft,
-                              metadata: {
-                                ...draft.metadata,
-                                aiPulseMode: e.target.value as PortfolioSnapshot["metadata"]["aiPulseMode"],
-                              },
-                            })
-                          }
-                          className={`mt-1 ${inputClass}`}
-                        >
-                          <option value="auto">Auto (Live Tech News + Quotes + Taglines)</option>
-                          <option value="news">Live Tech News Only</option>
-                          <option value="motivation">AI Motivation Quotes Only</option>
-                          <option value="tagline">AI-Related Taglines Only</option>
-                          <option value="custom">Custom Lines Only</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-[11px] text-[#9B9EA8]">Rotation Cadence</label>
-                        <div className="mt-1 flex flex-wrap gap-1.5">
-                          {[
-                            { val: 15, label: "15s" },
-                            { val: 30, label: "30s" },
-                            { val: 45, label: "45s" },
-                            { val: 60, label: "60s" },
-                            { val: 0, label: "Static" },
-                          ].map((opt) => {
-                            const active = (draft.metadata.aiPulseIntervalSec ?? 30) === opt.val;
-                            return (
-                              <button
-                                key={opt.val}
-                                type="button"
-                                onClick={() =>
-                                  setDraft({
-                                    ...draft,
-                                    metadata: { ...draft.metadata, aiPulseIntervalSec: opt.val },
-                                  })
-                                }
-                                className={`min-h-[38px] rounded-lg border px-2.5 font-mono-tech text-[11px] transition-colors ${
-                                  active
-                                    ? "border-[#D1232B] bg-[#D1232B] text-white"
-                                    : "border-[#252834] bg-[#090A0E] text-[#9B9EA8] hover:text-[#F4F1EA]"
-                                }`}
-                              >
-                                {opt.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Active Feed Pools (No cryptic Search Query Filter) */}
-                    <div className="border-t border-[#222530] pt-3">
-                      <label className="block text-[11px] text-[#9B9EA8]">
-                        Active Feed Pools &amp; Live News APIs
-                      </label>
-                      <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        {[
-                          { id: "hn", label: "Live Tech News (HN)" },
-                          { id: "devto", label: "Live AI News (Dev.to)" },
-                          { id: "motivation", label: "AI Motivation Quotes" },
-                          { id: "tagline", label: "AI-Related Taglines" },
-                        ].map((src) => {
-                          const currentSources = draft.metadata.aiPulseSources || [
-                            "hn",
-                            "devto",
-                            "motivation",
-                            "tagline",
-                          ];
-                          const enabled = currentSources.includes(src.id);
-                          return (
-                            <button
-                              key={src.id}
-                              type="button"
-                              onClick={() => {
-                                const next = enabled
-                                  ? currentSources.filter((s) => s !== src.id)
-                                  : [...currentSources, src.id];
-                                setDraft({
-                                  ...draft,
-                                  metadata: {
-                                    ...draft.metadata,
-                                    aiPulseSources: next.length > 0 ? next : ["motivation"],
-                                  },
-                                });
-                              }}
-                              className={`rounded-full border px-2.5 py-1 font-mono-tech text-[10px] transition-colors ${
-                                enabled
-                                  ? "border-[#38B87C]/50 bg-[#38B87C]/15 text-[#38B87C]"
-                                  : "border-[#2D303B] bg-[#090A0E] text-[#7A7E8C]"
-                              }`}
-                            >
-                              {enabled ? "ON · " : "OFF · "}
-                              {src.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
                     <div>
-                      <label className="block text-[11px] text-[#9B9EA8]">
-                        Custom AI Notes / Motivation Lines (one per line)
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={(draft.metadata.aiPulseCustomItems || []).join("\n")}
-                        placeholder="Add custom quotes, AI focus notes, or motivation lines..."
-                        onChange={(e) =>
-                          setDraft({
-                            ...draft,
-                            metadata: {
-                              ...draft.metadata,
-                              aiPulseCustomItems: e.target.value
-                                .split("\n")
-                                .map((s) => s.trim())
-                                .filter(Boolean),
-                            },
-                          })
-                        }
-                        className="mt-1 w-full rounded-lg border border-[#252834] bg-[#090A0E] p-2.5 text-xs text-[#F4F1EA]"
-                      />
+                      <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#FF6B70]">
+                        Live tech / AI feed
+                      </p>
+                      <h3 className="font-cyber mt-1 text-base font-bold text-[#F4F1EA]">
+                        Fresh engineering lines from the web
+                      </h3>
                     </div>
-
-                    {/* Live Source Status + Fetched Feed Items Inspector */}
-                    <div className="border-t border-[#222530] pt-3">
-                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#FF8A8E]">
-                          Live Source Health &amp; Dispatches ({aiFeedPreviewItems.length})
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {aiFeedSourcesSummary.map((s) => (
-                            <span
-                              key={s.id}
-                              className="rounded border border-[#2D303B] bg-[#090A0E] px-2 py-0.5 font-mono-tech text-[9px] text-[#A6A39B]"
-                              title={s.endpoint}
-                            >
-                              {s.name}: {s.count}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="flex max-h-48 flex-col gap-1.5 overflow-y-auto pr-1">
-                        {aiFeedPreviewItems.map((item) => (
-                          <div
-                            key={item.id}
-                            className="flex items-start justify-between gap-2 rounded-lg border border-[#222530] bg-[#090A0E] px-3 py-2 text-xs"
-                          >
-                            <div className="min-w-0 flex-1">
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="rounded bg-[#D1232B]/20 px-1.5 py-0.5 font-mono-tech text-[9px] text-[#FF8A8E]">
-                                  {item.sourceName}
-                                </span>
-                                <span className="font-mono-tech text-[9px] text-[#7A7E8C]">
-                                  {item.label}
-                                </span>
-                              </div>
-                              <p className="mt-1 truncate text-xs font-medium text-[#F4F1EA]">
-                                {item.title}
-                              </p>
-                            </div>
-                            {item.url.startsWith("http") && (
-                              <a
-                                href={item.url}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                className="shrink-0 font-mono-tech text-[10px] text-[#38B87C] hover:underline"
-                              >
-                                Source -&gt;
-                              </a>
-                            )}
-                          </div>
-                        ))}
-                      </div>
+                    <p className="max-w-2xl text-sm leading-relaxed text-[#A6A39B]">
+                      The public site fetches programming and systems lines, filters out general motivation, and rotates without repeating a line during that visit. Quotes remain in temporary memory and are never written into the portfolio, database, or Studio.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#222530] pt-3 font-mono-tech text-[10px] text-[#8A8D96]">
+                      <span>Source</span>
+                      <a href="https://programming-quotesapi.vercel.app/docs" target="_blank" rel="noreferrer noopener" className="text-[#38B87C] hover:underline">
+                        Programming Quotes API ↗
+                      </a>
+                      <span aria-hidden="true">·</span>
+                      <span>60-second rotation</span>
+                      <span aria-hidden="true">·</span>
+                      <span>No persistent quote storage</span>
                     </div>
-                  </div>
-                </form>
+                  </div>                </form>
               )}
 
               {section === "versions" && (

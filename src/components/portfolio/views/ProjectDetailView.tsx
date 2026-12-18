@@ -63,9 +63,14 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
     project.keyAreas.length > 0
       ? project.keyAreas.slice(0, 4)
       : project.features.slice(0, 4);
+  const hasContext = Boolean(project.problemStatement || project.proposedSolution);
+  const hasNotes = Boolean(
+    project.personalContribution || project.challenges.length || project.learnings.length
+  );
+  const hasVisuals = Boolean(project.galleryImageUrls.length || project.videoUrl);
 
   return (
-    <article className="relative overflow-x-clip py-12 lg:py-20">
+    <article className="relative overflow-x-clip py-7 sm:py-10 lg:py-20">
       {/* Subtle Ambient Architectural Backlight */}
       <div
         aria-hidden="true"
@@ -74,29 +79,29 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
 
       <div className="studio-container relative z-10 min-w-0">
         {/* Top Action & Return Strip */}
-        <div className="mb-8 flex min-w-0 flex-wrap items-center justify-between gap-4 border-b border-[#262830] pb-6">
+        <div className="mb-6 grid min-w-0 gap-3 border-b border-[#262830] pb-4 sm:mb-8 sm:flex sm:items-center sm:justify-between sm:gap-4 sm:pb-6">
           <Link
-            href="/#projects"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#262830] bg-[#141519]/90 px-4 py-2 font-mono-tech text-xs text-[#C2BFB8] transition-colors hover:border-[#D1232B] hover:text-[#F4F1EA]"
+            href="/projects"
+            className="inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-[#262830] bg-[#141519]/90 px-3.5 py-2 font-mono-tech text-[11px] text-[#C2BFB8] transition-colors hover:border-[#D1232B] hover:text-[#F4F1EA] sm:min-h-[44px] sm:px-4 sm:text-xs"
           >
-            <span aria-hidden="true">&lt;-</span>
-            <span>Back to Portfolio</span>
+            <span aria-hidden="true" className="text-[#FF6B70]">←</span>
+            <span>All projects</span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(135px,1fr))] gap-2 sm:flex sm:items-center sm:gap-3">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#3A3D48] bg-[#141519] px-4 py-2 text-xs font-semibold text-[#F4F1EA] transition-colors hover:border-[#FF6B70]"
+                className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg border border-[#3A3D48] bg-[#141519] px-2.5 py-2 text-[11px] font-semibold text-[#F4F1EA] transition-colors hover:border-[#FF6B70] sm:min-h-[44px] sm:px-4 sm:text-xs"
               >
                 <TechLogoBadge
                   name="GitHub"
                   logoUrl="/uploads/tech-logos/github.svg"
                   size="sm"
                 />
-                <span>GitHub Repository</span>
+                <span className="truncate">GitHub</span>
               </a>
             )}
             {project.liveUrl && (
@@ -104,9 +109,9 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="hero-cyber-clip inline-flex min-h-[44px] items-center gap-2 bg-[#D1232B] px-5 py-2 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(209,35,43,0.35)] transition-colors hover:bg-[#B81D24]"
+                className="hero-cyber-clip inline-flex min-h-11 min-w-0 items-center justify-center gap-2 bg-[#D1232B] px-2.5 py-2 text-[11px] font-semibold text-white shadow-[0_8px_24px_rgba(209,35,43,0.28)] transition-colors hover:bg-[#B81D24] sm:min-h-[44px] sm:px-5 sm:text-xs"
               >
-                <span>Live Deployment</span>
+                <span className="truncate">Live demo</span>
                 <span aria-hidden="true">-&gt;</span>
               </a>
             )}
@@ -114,7 +119,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
         </div>
 
         {/* Hero Showcase Stage */}
-        <header className="relative overflow-hidden rounded-2xl border border-[#2D303B] border-t-2 border-t-[#D1232B] bg-gradient-to-br from-[#141519]/95 via-[#0E0F13]/95 to-[#0B0B0D] p-6 shadow-[0_28px_72px_rgba(0,0,0,0.65)] sm:p-10">
+        <header id="project-overview" className="relative scroll-mt-24 overflow-hidden rounded-2xl border border-[#2D303B] border-t-2 border-t-[#D1232B] bg-gradient-to-br from-[#141519]/95 via-[#0E0F13]/95 to-[#0B0B0D] p-6 shadow-[0_28px_72px_rgba(0,0,0,0.65)] sm:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             {/* Left Project Core Details */}
             <div className="min-w-0 lg:col-span-7">
@@ -193,9 +198,18 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           </div>
         </header>
 
+        <nav aria-label="On this project" className="no-scrollbar mt-5 flex gap-2 overflow-x-auto border-b border-[#262830] pb-4">
+          <a href="#project-overview" className="min-h-10 shrink-0 rounded-full border border-[#3A3D48] px-4 py-2 font-mono-tech text-[11px] text-[#E6E3DC] hover:border-[#D1232B]">Overview</a>
+          {hasContext && <a href="#project-context" className="min-h-10 shrink-0 rounded-full border border-[#3A3D48] px-4 py-2 font-mono-tech text-[11px] text-[#E6E3DC] hover:border-[#D1232B]">Problem &amp; solution</a>}
+          {project.architectureSummary && <a href="#project-architecture" className="min-h-10 shrink-0 rounded-full border border-[#3A3D48] px-4 py-2 font-mono-tech text-[11px] text-[#E6E3DC] hover:border-[#D1232B]">Architecture</a>}
+          {project.features.length > 0 && <a href="#project-capabilities" className="min-h-10 shrink-0 rounded-full border border-[#3A3D48] px-4 py-2 font-mono-tech text-[11px] text-[#E6E3DC] hover:border-[#D1232B]">Capabilities</a>}
+          {hasNotes && <a href="#project-notes" className="min-h-10 shrink-0 rounded-full border border-[#3A3D48] px-4 py-2 font-mono-tech text-[11px] text-[#E6E3DC] hover:border-[#D1232B]">Engineering notes</a>}
+          {hasVisuals && <a href="#project-visuals" className="min-h-10 shrink-0 rounded-full border border-[#3A3D48] px-4 py-2 font-mono-tech text-[11px] text-[#E6E3DC] hover:border-[#D1232B]">Visuals</a>}
+        </nav>
+
         {/* Problem -> Implemented Solution Bridge */}
-        {(project.problemStatement || project.proposedSolution) && (
-          <div className="mt-10 grid min-w-0 items-stretch gap-5 lg:grid-cols-11">
+        {hasContext && (
+          <div id="project-context" className="mt-10 grid min-w-0 scroll-mt-24 items-stretch gap-5 lg:grid-cols-11">
             {project.problemStatement && (
               <section className="min-w-0 rounded-2xl border border-[#262830] border-l-[3px] border-l-[#D1232B] bg-[#141519]/85 p-6 sm:p-8 lg:col-span-5">
                 <h2 className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#FF6B70]">
@@ -230,7 +244,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
         <div className="mt-8 grid min-w-0 items-start gap-8 lg:grid-cols-12">
           <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
             {project.architectureSummary && (
-              <section className="min-w-0 rounded-2xl border border-[#262830] bg-[#0B0B0D]/90 p-6 sm:p-8">
+              <section id="project-architecture" className="min-w-0 scroll-mt-24 rounded-2xl border border-[#262830] bg-[#0B0B0D]/90 p-6 sm:p-8">
                 <h2 className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#FF6B70]">
                   System Architecture &amp; Build
                 </h2>
@@ -246,7 +260,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
             )}
 
             {project.features.length > 0 && (
-              <section className="min-w-0 rounded-2xl border border-[#262830] bg-[#141519]/85 p-6 sm:p-8">
+              <section id="project-capabilities" className="min-w-0 scroll-mt-24 rounded-2xl border border-[#262830] bg-[#141519]/85 p-6 sm:p-8">
                 <h2 className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#FF6B70]">
                   Shipped Capabilities
                 </h2>
@@ -267,7 +281,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
             )}
           </div>
 
-          <aside className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-24 lg:col-span-5">
+          <aside id={hasNotes ? "project-notes" : undefined} className="flex min-w-0 scroll-mt-24 flex-col gap-5 lg:sticky lg:top-24 lg:col-span-5">
             {project.personalContribution && (
               <div className="rounded-2xl border border-[#262830] border-t-2 border-t-[#D1232B] bg-[#141519]/90 p-6">
                 <h2 className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#FF6B70]">
@@ -314,7 +328,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
         </div>
 
         {project.galleryImageUrls.length > 0 && (
-          <section className="mt-10">
+          <section id="project-visuals" className="mt-10 scroll-mt-24">
             <h2 className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#FF6B70]">
               Screenshots &amp; Visuals
             </h2>
@@ -338,7 +352,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
         )}
 
         {project.videoUrl && (
-          <section className="mt-10">
+          <section id={!project.galleryImageUrls.length ? "project-visuals" : undefined} className="mt-10 scroll-mt-24">
             <h2 className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#FF6B70]">
               Demo Video
             </h2>

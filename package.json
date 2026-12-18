@@ -6,20 +6,25 @@
     "node": "22.x"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/run-dev.mjs",
     "studio": "node scripts/run-studio.mjs",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/run-start.mjs",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource/bitcount-grid-double": "^5.3.1",
+    "@fontsource/black-ops-one": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/orbitron": "^5.3.1",
     "@fontsource/oxanium": "^5.3.1",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@fontsource/syne": "^5.3.1",
+    "@fontsource/tektur": "^5.3.1",
     "gsap": "^3.12.7",
     "next": "^15.3.1",
     "react": "^19.1.0",

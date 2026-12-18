@@ -71,6 +71,14 @@
   font-family: var(--font-cyber), var(--font-display), system-ui, sans-serif;
 }
 
+.font-hero-name {
+  font-family: var(--font-hero-name), var(--font-cyber), system-ui, sans-serif;
+}
+
+.font-hero-role {
+  font-family: var(--font-hero-role), var(--font-cyber), system-ui, sans-serif;
+}
+
 .font-mono-tech {
   font-family: var(--font-mono), ui-monospace, monospace;
 }
@@ -172,31 +180,37 @@
   }
 }
 
-@keyframes heroApertureSweep {
+@keyframes heroLaserScan {
   0% {
+    transform: translateY(-20%);
     opacity: 0;
-    transform: scale(0.72) rotate(-18deg);
   }
-  35% {
+  15% {
+    opacity: 0.72;
+  }
+  85% {
     opacity: 0.72;
   }
   100% {
-    opacity: 0.28;
-    transform: scale(1) rotate(0deg);
+    transform: translateY(115vh);
+    opacity: 0;
   }
 }
 
-@keyframes heroRingOrbit {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+.hero-laser-scan {
+  animation: heroLaserScan 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.hero-launch-ring {
-  animation: heroApertureSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes cyberIdleGlow {
+  0%, 92%, 100% {
+    filter: drop-shadow(0 0 12px rgba(209, 35, 43, 0.25));
+  }
+  94% {
+    filter: drop-shadow(-3px 0 14px rgba(255, 42, 60, 0.5)) drop-shadow(3px 0 10px rgba(0, 229, 255, 0.35));
+  }
+  96% {
+    filter: drop-shadow(0 0 14px rgba(209, 35, 43, 0.3));
+  }
 }
 
 @keyframes heroCutoutRise {
@@ -259,59 +273,99 @@
   animation: mobileSkillsMarqueeRight 64s linear infinite;
 }
 
-/* Responsive Cyberpunk Glitch Effect for Hero Nameplate */
+/* Responsive Real Cyberpunk Glitch Effect for Hero Nameplate */
+.cyber-glitch-text {
+  position: relative;
+  display: inline-block;
+  animation: cyberIdleGlow 6.5s ease-in-out infinite;
+}
+
+.cyber-glitch-text::before,
+.cyber-glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@keyframes cyberBodyJitter {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+  18% {
+    transform: translate3d(-2px, 0, 0) skewX(-5deg);
+  }
+  36% {
+    transform: translate3d(3px, -1px, 0) skewX(4deg);
+  }
+  58% {
+    transform: translate3d(-3px, 1px, 0) skewX(-3deg);
+  }
+  80% {
+    transform: translate3d(2px, 0, 0) skewX(2deg);
+  }
+}
+
 @keyframes cyberSliceTop {
   0%, 100% {
     clip-path: inset(0 0 92% 0);
     transform: translate3d(0, 0, 0);
   }
-  20% {
-    clip-path: inset(14% 0 64% 0);
-    transform: translate3d(-4px, -1px, 0);
+  18% {
+    clip-path: inset(12% 0 62% 0);
+    transform: translate3d(-6px, -2px, 0);
   }
-  40% {
-    clip-path: inset(48% 0 32% 0);
-    transform: translate3d(5px, 1px, 0);
+  36% {
+    clip-path: inset(44% 0 30% 0);
+    transform: translate3d(7px, 1px, 0);
   }
-  60% {
-    clip-path: inset(72% 0 12% 0);
-    transform: translate3d(-3px, 0, 0);
+  56% {
+    clip-path: inset(68% 0 12% 0);
+    transform: translate3d(-5px, -1px, 0);
   }
-  80% {
-    clip-path: inset(22% 0 58% 0);
-    transform: translate3d(3px, -1px, 0);
+  78% {
+    clip-path: inset(22% 0 54% 0);
+    transform: translate3d(5px, -2px, 0);
   }
 }
 
 @keyframes cyberSliceBottom {
   0%, 100% {
-    clip-path: inset(88% 0 0 0);
+    clip-path: inset(86% 0 0 0);
     transform: translate3d(0, 0, 0);
   }
-  25% {
+  20% {
     clip-path: inset(56% 0 18% 0);
-    transform: translate3d(5px, 1px, 0);
+    transform: translate3d(7px, 2px, 0);
   }
-  50% {
-    clip-path: inset(26% 0 52% 0);
-    transform: translate3d(-5px, -1px, 0);
+  45% {
+    clip-path: inset(26% 0 50% 0);
+    transform: translate3d(-6px, -1px, 0);
   }
-  75% {
-    clip-path: inset(68% 0 8% 0);
-    transform: translate3d(3px, 0, 0);
+  70% {
+    clip-path: inset(66% 0 8% 0);
+    transform: translate3d(4px, 1px, 0);
   }
+}
+
+.cyber-glitch-text.is-glitching {
+  animation: cyberBodyJitter 240ms steps(2, end) infinite;
 }
 
 .cyber-glitch-text.is-glitching::before {
   color: #ff2a3c;
-  opacity: 0.88;
-  animation: cyberSliceTop 320ms steps(2, end) infinite;
+  opacity: 0.92;
+  text-shadow: -2px 0 #ff2a3c;
+  animation: cyberSliceTop 220ms steps(2, end) infinite;
 }
 
 .cyber-glitch-text.is-glitching::after {
   color: #00e5ff;
-  opacity: 0.72;
-  animation: cyberSliceBottom 300ms steps(2, end) infinite;
+  opacity: 0.84;
+  text-shadow: 2px 0 #00e5ff;
+  animation: cyberSliceBottom 200ms steps(2, end) infinite;
 }
 
 .mobile-marquee-wrap:active .mobile-marquee-left,
@@ -319,6 +373,17 @@
 .mobile-marquee-wrap:hover .mobile-marquee-left,
 .mobile-marquee-wrap:hover .mobile-marquee-right {
   animation-play-state: paused;
+}
+
+.ai-workflow-object {
+  transform-origin: 52% 58%;
+  filter: drop-shadow(0 10px 16px rgba(209, 35, 43, 0.13));
+  animation: workflowFloat 7s ease-in-out infinite;
+}
+
+@keyframes workflowFloat {
+  0%, 100% { transform: perspective(500px) rotateY(-8deg) rotateX(3deg) translateY(0); }
+  50% { transform: perspective(500px) rotateY(-3deg) rotateX(0deg) translateY(-4px); }
 }
 
 .no-scrollbar {

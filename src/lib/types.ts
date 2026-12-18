@@ -164,7 +164,7 @@ export interface NavigationItem {
   isVisible: boolean;
 }
 
-export type AiPulseMode = "auto" | "news" | "motivation" | "tagline" | "custom";
+export type AiPulseMode = "auto" | "motivation" | "tagline" | "custom";
 
 export interface SiteMetadata {
   id: string;
@@ -187,6 +187,12 @@ export interface SiteMetadata {
   projectsSummary: string;
   skillsKicker: string;
   skillsHeading: string;
+  heroImageScale: number;
+  projectsImageScale: number;
+  skillsImageScale: number;
+  aboutImageScale: number;
+  contactImageScale: number;
+  sectionImageScale: number;
 }
 
 export interface PortfolioSnapshot {

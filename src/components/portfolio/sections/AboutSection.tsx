@@ -5,12 +5,14 @@ import type {
   EducationItem,
   ExperienceItem,
   ProfileContent,
+  SiteMetadata,
 } from "@/lib/types";
 import { PortraitStage } from "../motion/PortraitStage";
 import { TechLogoBadge } from "../shared/TechLogoBadge";
 
 interface AboutSectionProps {
   profile: ProfileContent;
+  metadata?: SiteMetadata;
   experiences: ExperienceItem[];
   education: EducationItem[];
   achievements: AchievementItem[];
@@ -23,6 +25,7 @@ interface AboutSectionProps {
  */
 export function AboutSection({
   profile,
+  metadata,
   experiences,
   education,
   achievements,
@@ -170,6 +173,7 @@ export function AboutSection({
                     ))}
                   </div>
                 )}
+
               </div>
             </div>
           </div>
@@ -184,6 +188,7 @@ export function AboutSection({
               focalPosition="0% 100%"
               revealDirection="right-slide"
               maskBottom={true}
+              scalePct={metadata?.aboutImageScale ?? metadata?.sectionImageScale ?? 108}
               imgClassName="object-left-bottom"
               className="h-[520px] w-[240px] lg:h-[600px] lg:w-[280px]"
             />

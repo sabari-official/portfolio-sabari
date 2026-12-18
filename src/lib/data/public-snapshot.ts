@@ -48,5 +48,5 @@ export function resolvePublicSiteUrl(canonicalOverride?: string): string {
   if (candidate && /^https?:\/\//i.test(candidate)) {
     return candidate.replace(/\/+$/, "");
   }
-  return "https://sabarivasan.vercel.app";
+  return "https://sabarivasan-portfolio.vercel.app";
 }

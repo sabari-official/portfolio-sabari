@@ -69,7 +69,15 @@ export async function POST(req: NextRequest) {
 
     const resendKey = process.env.RESEND_API_KEY;
     const toEmail = process.env.CONTACT_TO_EMAIL || snapshot.contact.email;
-    if (resendKey && toEmail) {
+    const fromEmail = process.env.CONTACT_FROM_EMAIL;
+    if (!resendKey || !toEmail || !fromEmail) {
+      return NextResponse.json(
+        { error: "Contact delivery is not configured yet. Please email directly." },
+        { status: 503 }
+      );
+    }
+
+    try {
       const emailRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -77,7 +85,7 @@ export async function POST(req: NextRequest) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "Portfolio Contact <onboarding@resend.dev>",
+          from: fromEmail,
           to: [toEmail],
           reply_to: parsed.data.email,
           subject: `[Portfolio] ${parsed.data.subject}`,
@@ -87,6 +95,8 @@ export async function POST(req: NextRequest) {
       if (!emailRes.ok) {
         return NextResponse.json({ error: "Unable to dispatch email right now." }, { status: 502 });
       }
+    } catch {
+      return NextResponse.json({ error: "Unable to dispatch email right now." }, { status: 502 });
     }
     return NextResponse.json(
       { ok: true, message: "Thank you. Your message has been received." },

@@ -213,12 +213,13 @@ export function SingleScrollPortfolio({
 
       <AboutSection
         profile={profile}
+        metadata={metadata}
         experiences={experiences}
         education={education}
         achievements={achievements}
       />
 
-      <ContactSection profile={profile} contact={contact} />
+      <ContactSection profile={profile} contact={contact} metadata={metadata} />
     </div>
   );
 }

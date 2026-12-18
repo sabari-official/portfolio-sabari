@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { getPublicPortfolioSnapshot, resolvePublicSiteUrl } from "@/lib/data/public-snapshot";
+import { serializeJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const syne = localFont({
@@ -41,9 +42,28 @@ const ibmPlexMono = localFont({
   display: "swap",
 });
 
+const orbitronHero = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource/tektur/files/tektur-latin-800-normal.woff2", weight: "800", style: "normal" },
+    { path: "../../node_modules/@fontsource/tektur/files/tektur-latin-900-normal.woff2", weight: "900", style: "normal" },
+  ],
+  variable: "--font-hero-name",
+  display: "swap",
+});
+
+const chakraHero = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource/black-ops-one/files/black-ops-one-latin-400-normal.woff2", weight: "400", style: "normal" },
+  ],
+  variable: "--font-hero-role",
+  display: "swap",
+});
+
 export async function generateMetadata(): Promise<Metadata> {
   const snapshot = getPublicPortfolioSnapshot();
   const { metadata } = snapshot;
+  const baseUrl = resolvePublicSiteUrl(metadata.canonicalUrl);
+  const portrait = snapshot.profile.heroPhotoPath || "/photos/hero-portrait.webp";
   return {
     metadataBase: new URL(resolvePublicSiteUrl(metadata.canonicalUrl)),
     title: metadata.siteTitle,
@@ -59,6 +79,14 @@ export async function generateMetadata(): Promise<Metadata> {
       title: metadata.ogTitle,
       description: metadata.ogDescription,
       type: "website",
+      url: baseUrl,
+      images: [{ url: portrait, alt: `${snapshot.profile.name} portrait` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: metadata.ogTitle,
+      description: metadata.ogDescription,
+      images: [portrait],
     },
     other: {
       ...(metadata.aiSummary ? { "ai-summary": metadata.aiSummary } : {}),
@@ -78,62 +106,44 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const snapshot = getPublicPortfolioSnapshot();
+  const siteUrl = resolvePublicSiteUrl(snapshot.metadata.canonicalUrl);
+  const indexedName = snapshot.metadata.siteTitle.split(/[|—]/, 1)[0]?.trim() || snapshot.profile.name;
+  const sameAs = Array.from(
+    new Set([
+      snapshot.contact.githubUrl,
+      snapshot.contact.linkedinUrl,
+      ...snapshot.contact.otherLinks.map((link) => link.url),
+    ].filter(Boolean))
+  );
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: snapshot.profile.name,
+    "@id": `${siteUrl}/#person`,
+    name: indexedName,
+    alternateName: snapshot.profile.name,
     jobTitle: snapshot.profile.roleTitle || "Applied AI engineer",
     description: snapshot.metadata.aiSummary || snapshot.metadata.metaDescription,
+    url: siteUrl,
+    image: new URL(snapshot.profile.heroPhotoPath || "/photos/hero-portrait.webp", siteUrl).toString(),
     email: snapshot.contact.email,
-    sameAs: snapshot.contact.otherLinks.map((l) => l.url).filter(Boolean),
-    knowsAbout: [
-      ...(snapshot.metadata.aiTopics || []),
-      ...(snapshot.metadata.seoKeywords || []),
-    ],
+    sameAs,
+    knowsAbout: snapshot.metadata.aiTopics || [],
   };
-
-  // Answer Engine Optimization (AEO) & Generative Engine Optimization (GEO) structured Q&A graph
-  const aeoJsonLd = {
+  const websiteJsonLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: `Who is ${snapshot.profile.name}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text:
-            snapshot.metadata.aiSummary ||
-            `${snapshot.profile.name} is an ${snapshot.profile.roleTitle || "Applied AI engineer"}.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `What AI and software domains does ${snapshot.profile.name} focus on?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: [...(snapshot.metadata.aiTopics || []), ...(snapshot.metadata.seoKeywords || [])].join(", "),
-        },
-      },
-      {
-        "@type": "Question",
-        name: `What applied AI projects has ${snapshot.profile.name} engineered?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: snapshot.projects
-            .filter((p) => p.isVisible)
-            .map((p) => `${p.title} (${p.category}): ${p.shortDescription}`)
-            .join(" | "),
-        },
-      },
-    ],
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: snapshot.metadata.siteTitle,
+    url: siteUrl,
+    description: snapshot.metadata.metaDescription,
+    publisher: { "@id": `${siteUrl}/#person` },
   };
 
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${syne.variable} ${oxanium.variable} ${plusJakarta.variable} ${ibmPlexMono.variable}`}
+      className={`${syne.variable} ${oxanium.variable} ${plusJakarta.variable} ${ibmPlexMono.variable} ${orbitronHero.variable} ${chakraHero.variable}`}
     >
       <body
         suppressHydrationWarning
@@ -141,7 +151,7 @@ export default function RootLayout({
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify([personJsonLd, aeoJsonLd]) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd([personJsonLd, websiteJsonLd]) }}
         />
         <a href="#main-content" className="skip-link">
           Skip to main content

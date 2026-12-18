@@ -1,18 +1,19 @@
 # Sabarivasan — Portfolio & Private Content Studio
 
-Immersive, photography-led personal portfolio and private content-only CMS engineered with Next.js 15, TypeScript, Tailwind CSS, GSAP, Three.js, and SQLite.
+Photography-led applied AI portfolio and private content studio built with Next.js 15, TypeScript, Tailwind CSS, GSAP, Three.js, and SQLite.
 
 ## Quick Start
 
-1. Copy `.env.example` to `.env.local` and set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `SESSION_SECRET`.
-2. Install dependencies and start the development or production server:
+1. Copy `.env.example` to `.env.local` and set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `SESSION_SECRET` for the local studio.
+2. Install dependencies and start the public site or private studio:
 
 ```bash
 npm install
-npm run typecheck
-npm run build
-npm run start
+npm run dev       # Public portfolio; prefers port 3000
+npm run studio    # Local CMS; prefers port 4000
 ```
+
+For a production preview, run `npm run build` and then `npm run start`. The main site prefers port 3000; Studio prefers port 4000. Each launcher moves to the next available port if its preferred port is occupied.
 
 ## Project Structure
 
@@ -20,20 +21,20 @@ npm run start
 src/
 ├── middleware.ts                    # Auth guard & security headers
 ├── app/
-│   ├── (public)/                    # Public single-scroll showcase & archive/detail routes
+│   ├── (public)/                    # Home, crawlable profile, project archive and detail routes
 │   ├── studio/                      # Private content-only CMS (/studio, /studio/login, /studio/preview)
 │   └── api/                         # Auth, public snapshot/SSE events, and protected CMS CRUD APIs
 ├── components/
 │   ├── portfolio/
 │   │   ├── layout/                  # SiteHeader, SiteFooter, MobileBottomDock, LivePortfolioShell
 │   │   ├── motion/                  # AnimatedIntroGate, PortraitStage, StudioAtmosphereCanvas
-│   │   ├── shared/                  # TechLogoBadge, CaseStudyBlockRenderer
+│   │   ├── shared/                  # TechLogoBadge, project banner previews
 │   │   ├── sections/                # Modular Hero, About, Experience, Skills, Projects, Contact & Modal
-│   │   └── views/                   # SingleScrollPortfolio, ProjectsView, ProjectDetailView, CaseStudyDetailView
+│   │   └── views/                   # SingleScrollPortfolio, ProjectsView, ProjectDetailView
 │   └── cms/
 │       ├── StudioWorkspace.tsx      # 3-zone Studio UI
 │       ├── preview/                 # LivePreviewPane (Desktop/Tablet/Mobile 1:1 iframe)
-│       └── editors/                 # ProjectsManager, CaseStudiesManager, SkillsManager, MediaLibraryManager
+│       └── editors/                 # ProjectsManager, SkillsManager, MediaLibraryManager
 └── lib/                             # Auth/crypto, SQLite DB & queries, publish bus, tech-logo fetcher, Zod schemas
 ```
 
@@ -49,3 +50,5 @@ src/
 - [docs/PERFORMANCE.md](docs/PERFORMANCE.md) — Bundle sizes, WebGL budgeting, and WebP asset optimization
 - [docs/TESTING.md](docs/TESTING.md) — Automated unit, E2E, responsive, and security test results
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Production deployment instructions
+
+The project archive is available at `/projects`; each project has a dedicated `/projects/[slug]` detail page, and `/about` is a crawlable profile page. The hero rotates original AI engineering taglines and motivation notes without external news feeds.
