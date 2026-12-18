@@ -34,24 +34,9 @@ export const publishedPortfolio: PortfolioSnapshot = {
     "labPhotoPath": "/photos/lab-sleeve-roll.webp",
     "contactPhotoPath": "/photos/contact-point.webp",
     "status": "published",
-    "updatedAt": "2026-12-18T09:50:34.209Z"
+    "updatedAt": "2026-12-18T09:51:18.293Z"
   },
-  "experiences": [
-    {
-      "id": "exp-codetech-published",
-      "role": "Python Developer Intern",
-      "organization": "Codetech Technologies",
-      "location": "Telangana",
-      "period": "Jan 2026 - Feb 2026 (1 month)",
-      "description": "Worked as a Python Developer Intern focusing on practical Python software development workflows.",
-      "highlights": [
-        "Applied Python programming in structured engineering tasks during a 1-month internship in Telangana."
-      ],
-      "displayOrder": 1,
-      "isVisible": true,
-      "status": "published"
-    }
-  ],
+  "experiences": [],
   "education": [],
   "achievements": [],
   "skills": [
@@ -733,7 +718,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 1,
       "status": "published",
-      "updatedAt": "2026-12-18T09:50:34.209Z"
+      "updatedAt": "2026-12-18T09:51:18.293Z"
     },
     {
       "id": "proj-kurinji-published",
@@ -785,7 +770,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 2,
       "status": "published",
-      "updatedAt": "2026-12-18T09:50:34.209Z"
+      "updatedAt": "2026-12-18T09:51:18.293Z"
     },
     {
       "id": "proj-rag-published",
@@ -839,7 +824,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 3,
       "status": "published",
-      "updatedAt": "2026-12-18T09:50:34.209Z"
+      "updatedAt": "2026-12-18T09:51:18.293Z"
     }
   ],
   "labNotes": [
