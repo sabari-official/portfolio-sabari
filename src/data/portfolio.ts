@@ -11,7 +11,6 @@ export const publishedPortfolio: PortfolioSnapshot = {
     "introLead": "",
     "aboutHeadline": "Exploring the space between an interesting idea and a working application.",
     "aboutParagraphs": [
-      "I enjoy exploring the space between an interesting idea and a working application.",
       "My focus is on applied AI: understanding models, experimenting with different approaches, and integrating intelligent capabilities into software products. I am particularly interested in Generative AI, LLMs, RAG, Agentic AI, and computer vision.",
       "I also enjoy working across the software stack, from frontend interfaces and backend services to databases, infrastructure, and deployment.",
       "For me, building something is more than making it work. It is about understanding the problem, making thoughtful engineering decisions, and continuously improving the solution."
@@ -35,7 +34,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
     "labPhotoPath": "/photos/lab-sleeve-roll.webp",
     "contactPhotoPath": "/photos/contact-point.webp",
     "status": "published",
-    "updatedAt": "2026-12-18T05:57:54.208Z"
+    "updatedAt": "2026-12-18T06:42:34.500Z"
   },
   "experiences": [
     {
@@ -734,7 +733,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 1,
       "status": "published",
-      "updatedAt": "2026-12-18T05:57:54.208Z"
+      "updatedAt": "2026-12-18T06:42:34.500Z"
     },
     {
       "id": "proj-kurinji-published",
@@ -786,7 +785,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 2,
       "status": "published",
-      "updatedAt": "2026-12-18T05:57:54.208Z"
+      "updatedAt": "2026-12-18T06:42:34.500Z"
     },
     {
       "id": "proj-rag-published",
@@ -840,7 +839,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 3,
       "status": "published",
-      "updatedAt": "2026-12-18T05:57:54.208Z"
+      "updatedAt": "2026-12-18T06:42:34.500Z"
     }
   ],
   "labNotes": [
