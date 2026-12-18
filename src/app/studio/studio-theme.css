@@ -1,0 +1,265 @@
+/* Futuristic Private Studio Theme System (Scoped solely to .studio-os; public portfolio unaffected) */
+
+.studio-os {
+  --st-bg: #05070b;
+  --st-bg-grid: rgba(56, 232, 198, 0.045);
+  --st-bg-glow: rgba(209, 35, 43, 0.14);
+  --st-surface: rgba(13, 16, 23, 0.86);
+  --st-surface-elevated: rgba(18, 22, 32, 0.94);
+  --st-surface-sub: #080a0f;
+  --st-border: rgba(255, 255, 255, 0.09);
+  --st-border-strong: rgba(56, 232, 198, 0.34);
+  --st-text: #f4f1ea;
+  --st-text-muted: #98a2b3;
+  --st-accent: #d1232b;
+  --st-cyber: #38e8c6;
+
+  background-color: var(--st-bg);
+  color: var(--st-text);
+  background-image:
+    radial-gradient(circle at 14% 12%, var(--st-bg-glow), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(56, 232, 198, 0.08), transparent 45%),
+    linear-gradient(to right, var(--st-bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--st-bg-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+  transition:
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms ease;
+}
+
+.studio-os[data-studio-theme="light"] {
+  --st-bg: #eef2f7;
+  --st-bg-grid: rgba(15, 23, 42, 0.055);
+  --st-bg-glow: rgba(37, 99, 235, 0.09);
+  --st-surface: rgba(255, 255, 255, 0.9);
+  --st-surface-elevated: rgba(255, 255, 255, 0.98);
+  --st-surface-sub: #f8fafc;
+  --st-border: rgba(15, 23, 42, 0.12);
+  --st-border-strong: rgba(37, 99, 235, 0.38);
+  --st-text: #0f172a;
+  --st-text-muted: #475569;
+  --st-accent: #d1232b;
+  --st-cyber: #0284c7;
+
+  background-image:
+    radial-gradient(circle at 12% 10%, var(--st-bg-glow), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(209, 35, 43, 0.06), transparent 45%),
+    linear-gradient(to right, var(--st-bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--st-bg-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Futuristic Studio Glass Shell */
+.studio-os-panel {
+  background: var(--st-surface);
+  border-color: var(--st-border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+  transition:
+    background-color 220ms ease,
+    border-color 200ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-simulator-shell {
+  border-color: var(--st-border-strong);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.studio-os[data-studio-theme="light"] .studio-simulator-shell {
+  box-shadow:
+    0 16px 40px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.studio-nav-active {
+  border-color: rgba(209, 35, 43, 0.58) !important;
+  background: linear-gradient(90deg, rgba(209, 35, 43, 0.18), rgba(209, 35, 43, 0.04));
+  box-shadow: inset 3px 0 0 #d1232b, 0 6px 18px rgba(209, 35, 43, 0.14);
+}
+
+.studio-os[data-studio-theme="light"] .studio-nav-active {
+  background: linear-gradient(90deg, rgba(209, 35, 43, 0.12), rgba(209, 35, 43, 0.02));
+  color: #be123c !important;
+}
+
+.studio-os[data-studio-theme="light"] .studio-os-panel {
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+/* Adaptive Light-Mode Surface & Typography Mapping for Child Editors */
+.studio-os[data-studio-theme="light"] .bg-\[\#141519\],
+.studio-os[data-studio-theme="light"] .bg-\[\#111319\],
+.studio-os[data-studio-theme="light"] .bg-\[\#161821\] {
+  background-color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.studio-os[data-studio-theme="light"] .bg-\[\#0B0B0D\],
+.studio-os[data-studio-theme="light"] .bg-\[\#0B0B0D\]\/60,
+.studio-os[data-studio-theme="light"] .bg-\[\#0B0B0D\]\/80,
+.studio-os[data-studio-theme="light"] .bg-\[\#0B0B0D\]\/85,
+.studio-os[data-studio-theme="light"] .bg-\[\#090A0E\],
+.studio-os[data-studio-theme="light"] .bg-\[\#090A0E\]\/60,
+.studio-os[data-studio-theme="light"] .bg-\[\#07080B\],
+.studio-os[data-studio-theme="light"] .bg-\[\#0B0C10\] {
+  background-color: #f4f7fb !important;
+}
+
+.studio-os[data-studio-theme="light"] .border-\[\#262830\],
+.studio-os[data-studio-theme="light"] .border-\[\#222530\],
+.studio-os[data-studio-theme="light"] .border-\[\#2D303B\],
+.studio-os[data-studio-theme="light"] .border-\[\#3A3D48\],
+.studio-os[data-studio-theme="light"] .border-\[\#252834\] {
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+.studio-os[data-studio-theme="light"] .divide-\[\#262830\] > :not(:last-child),
+.studio-os[data-studio-theme="light"] .divide-\[\#222530\] > :not(:last-child) {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+.studio-os[data-studio-theme="light"] .text-\[\#F4F1EA\],
+.studio-os[data-studio-theme="light"] .text-\[\#E6E3DC\],
+.studio-os[data-studio-theme="light"] .text-\[\#C2BFB8\] {
+  color: #0f172a !important;
+}
+
+.studio-os[data-studio-theme="light"] .text-\[\#A6A39B\],
+.studio-os[data-studio-theme="light"] .text-\[\#9B9EA8\],
+.studio-os[data-studio-theme="light"] .text-\[\#8A8780\],
+.studio-os[data-studio-theme="light"] .text-\[\#8A8D98\],
+.studio-os[data-studio-theme="light"] .text-\[\#7A7E8C\] {
+  color: #475569 !important;
+}
+
+.studio-os[data-studio-theme="light"] .text-\[\#FF6B70\],
+.studio-os[data-studio-theme="light"] .text-\[\#FF8A8E\] {
+  color: #be123c !important;
+}
+
+.studio-os[data-studio-theme="light"] input,
+.studio-os[data-studio-theme="light"] textarea,
+.studio-os[data-studio-theme="light"] select {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+.studio-os[data-studio-theme="light"] input::placeholder,
+.studio-os[data-studio-theme="light"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Smooth Studio Section Transition & Gamification Keyframes */
+@keyframes studioPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.studio-panel-enter {
+  animation: studioPanelEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes studioXpFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+}
+
+.studio-xp-toast {
+  animation: studioXpFloat 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes studioPulseBeam {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.studio-live-beacon {
+  animation: studioPulseBeam 2.4s ease-in-out infinite;
+}
+
+/* Decorative Cyber & Light Studio Cards */
+.studio-cyber-card {
+  position: relative;
+  border: 1px solid var(--st-border);
+  background: var(--st-surface);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-cyber-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(209, 35, 43, 0.08), transparent 45%, rgba(56, 232, 198, 0.06));
+  opacity: 0.7;
+}
+
+.studio-cyber-card:hover {
+  border-color: var(--st-border-strong);
+  transform: translateY(-1px);
+}
+
+.studio-os[data-studio-theme="light"] .studio-cyber-card::before {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), transparent 45%, rgba(209, 35, 43, 0.04));
+}
+
+.studio-xp-track {
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.studio-os[data-studio-theme="light"] .studio-xp-track {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.studio-xp-fill {
+  background: linear-gradient(90deg, #d1232b, #ff6b70, #38e8c6);
+  transition: width 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-os[data-studio-theme="light"] .studio-xp-fill {
+  background: linear-gradient(90deg, #d1232b, #f59e0b, #0284c7);
+}
+
+/* Gamified Medallion Badges */
+.studio-badge-unlocked {
+  border-color: rgba(56, 232, 198, 0.42);
+  background: linear-gradient(135deg, rgba(56, 232, 198, 0.14), rgba(209, 35, 43, 0.08));
+}
+
+.studio-os[data-studio-theme="light"] .studio-badge-unlocked {
+  border-color: rgba(2, 132, 199, 0.38);
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(16, 185, 129, 0.08));
+}

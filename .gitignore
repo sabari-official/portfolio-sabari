@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.next-dev/
+.next-studio/
+out/
+data/
+.env
+.env*.local
+playwright-report/
+test-results/
+.taste-skill/
+*.tsbuildinfo
