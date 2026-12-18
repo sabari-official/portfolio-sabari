@@ -151,7 +151,7 @@ export function ensureSeeded(db: Database.Database): void {
       status,
       "SABARIVASAN",
       "Applied AI & Software Engineer",
-      "Building intelligence into applications.",
+      "Bridging the gap between raw AI capabilities and dependable user products.",
       introLead,
       "Turning ideas and models into working software.",
       aboutParagraphs,
@@ -175,14 +175,43 @@ export function ensureSeeded(db: Database.Database): void {
     `).run(
       `exp-codetech-${status}`,
       status,
-      "Python Developer Intern",
-      "Codetech Technologies",
-      "Telangana",
-      "Jan 2026 - Feb 2026 (1 month)",
-      "Worked as a Python Developer Intern focusing on practical Python software development workflows.",
-      JSON.stringify([
-        "Applied Python programming in structured engineering tasks during a 1-month internship in Telangana.",
-      ]),
+      "Python Intern",
+      "CODTECH IT SOLUTIONS",
+      "Hyderabad, Telangana · Remote",
+      "Jan 2026 – Feb 2026",
+      "Remote internship in Python development.",
+      JSON.stringify([]),
+      1,
+      1,
+      now
+    );
+
+    db.prepare(
+      "INSERT INTO experiences (id, status, role, organization, location, period, description, highlights_json, display_order, is_visible, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).run(
+      "exp-adroit-" + status,
+      status,
+      "Full-Stack Development Intern (MERN Stack)",
+      "AdroIT Technologies",
+      "Coimbatore, Tamil Nadu",
+      "Sep 2025 – Oct 2025",
+      "Internship focused on full-stack development with the MERN stack.",
+      JSON.stringify([]),
+      2,
+      1,
+      now
+    );
+
+    db.prepare(
+      "INSERT INTO education (id, status, degree, institution, location, period, details, display_order, is_visible, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).run(
+      "edu-chettinad-" + status,
+      status,
+      "B.Tech. Artificial Intelligence and Data Science",
+      "Chettinad College of Engineering & Technology",
+      "Karur, Tamil Nadu",
+      "",
+      "",
       1,
       1,
       now
@@ -537,7 +566,7 @@ export function ensureSeeded(db: Database.Database): void {
     });
 
     db.prepare(
-      "INSERT INTO site_metadata (id, status, site_title, meta_description, og_title, og_description, seo_keywords_json, ai_summary, ai_topics_json, canonical_url, intro_enabled, ai_pulse_mode, ai_pulse_sources_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO site_metadata (id, status, site_title, meta_description, og_title, og_description, seo_keywords_json, ai_summary, ai_topics_json, canonical_url, intro_enabled) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).run(
       `meta-${status}`,
       status,
@@ -577,9 +606,7 @@ export function ensureSeeded(db: Database.Database): void {
         "Python, FastAPI, TypeScript, and Next.js"
       ]),
       "https://sabarivasan-portfolio.vercel.app",
-      1,
-      "auto",
-      JSON.stringify(["motivation", "tagline"])
+      1
     );
   }
 

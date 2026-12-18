@@ -51,4 +51,4 @@ src/
 - [docs/TESTING.md](docs/TESTING.md) — Automated unit, E2E, responsive, and security test results
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Production deployment instructions
 
-The project archive is available at `/projects`; each project has a dedicated `/projects/[slug]` detail page, and `/about` is a crawlable profile page. The hero rotates original AI engineering taglines and motivation notes without external news feeds.
+The project archive is available at `/projects`; each project has a dedicated `/projects/[slug]` detail page, and `/about` is a crawlable profile page. The home hero uses a fixed statement about bridging raw AI capabilities and dependable user products, followed by its core engineering areas.

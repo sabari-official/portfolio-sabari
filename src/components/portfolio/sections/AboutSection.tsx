@@ -117,8 +117,15 @@ export function AboutSection({
                       />
                       <p className="text-sm font-bold text-[#F4F1EA]">{edu.degree}</p>
                       <p className="font-mono-tech text-[11px] text-[#A6A39B]">
-                        {edu.institution} · {edu.period}
+                        {edu.institution}
+                        {edu.location && <> · {edu.location}</>}
+                        {edu.period && <> · {edu.period}</>}
                       </p>
+                      {edu.details && (
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#A6A39B]">
+                          {edu.details}
+                        </p>
+                      )}
                     </div>
                   ))}
                   {achievements.map((ach) => (

@@ -7,7 +7,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
     "id": "profile-published",
     "name": "SABARIVASAN",
     "roleTitle": "Applied AI engineer",
-    "tagline": "Building intelligence into applications.",
+    "tagline": "Bridging the gap between raw AI capabilities and dependable user products.",
     "introLead": "",
     "aboutHeadline": "Exploring the space between an interesting idea and a working application.",
     "aboutParagraphs": [
@@ -36,8 +36,45 @@ export const publishedPortfolio: PortfolioSnapshot = {
     "status": "published",
     "updatedAt": "2026-12-18T18:48:41.530Z"
   },
-  "experiences": [],
-  "education": [],
+  "experiences": [
+    {
+      "id": "exp-codetech-published",
+      "role": "Python Intern",
+      "organization": "CODTECH IT SOLUTIONS",
+      "location": "Hyderabad, Telangana · Remote",
+      "period": "Jan 2026 – Feb 2026",
+      "description": "Remote internship in Python development.",
+      "highlights": [],
+      "displayOrder": 1,
+      "isVisible": true,
+      "status": "published"
+    },
+    {
+      "id": "exp-adroit-published",
+      "role": "Full-Stack Development Intern (MERN Stack)",
+      "organization": "AdroIT Technologies",
+      "location": "Coimbatore, Tamil Nadu",
+      "period": "Sep 2025 – Oct 2025",
+      "description": "Internship focused on full-stack development with the MERN stack.",
+      "highlights": [],
+      "displayOrder": 2,
+      "isVisible": true,
+      "status": "published"
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-chettinad-published",
+      "degree": "B.Tech. Artificial Intelligence and Data Science",
+      "institution": "Chettinad College of Engineering & Technology",
+      "location": "Karur, Tamil Nadu",
+      "period": "",
+      "details": "",
+      "displayOrder": 1,
+      "isVisible": true,
+      "status": "published"
+    }
+  ],
   "achievements": [],
   "skills": [
     {
@@ -1004,14 +1041,6 @@ export const publishedPortfolio: PortfolioSnapshot = {
     ],
     "canonicalUrl": "https://sabarivasan-portfolio.vercel.app",
     "introEnabled": true,
-    "aiPulseMode": "auto",
-    "aiPulseIntervalSec": 30,
-    "aiPulseSources": [
-      "motivation",
-      "tagline"
-    ],
-    "aiPulseQuery": "LLM OR AI agents OR RAG",
-    "aiPulseCustomItems": [],
     "projectsKicker": "01 / Selected Work",
     "projectsHeading": "Engineered Systems",
     "projectsSummary": "Applied AI agents, retrieval architectures, and computer vision pipelines engineered from research through production.",

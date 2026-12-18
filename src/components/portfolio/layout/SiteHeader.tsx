@@ -107,16 +107,13 @@ export function SiteHeader({
         </nav>
 
         {/* Proper Mobile Navigation Toggle */}
-        <div className="flex shrink-0 items-center gap-2 md:hidden">
-          <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#FF6B70]">
-            {pathname === "/" ? activeHash.replace("#", "") : pathname.split("/")[1] || "work"}
-          </span>
+        <div className="flex shrink-0 items-center md:hidden">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-expanded={mobileMenuOpen}
-            aria-label="Toggle navigation menu"
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[#2D303B] bg-[#141519] px-2.5 text-[#F4F1EA] transition-colors hover:border-[#D1232B]"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#2D303B] bg-[#141519] px-3 text-[#F4F1EA] transition-colors hover:border-[#D1232B]"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {mobileMenuOpen ? (
@@ -125,6 +122,9 @@ export function SiteHeader({
                 <path d="M4 7h16M4 12h16M4 17h16" />
               )}
             </svg>
+            <span className="font-mono-tech text-[10px] uppercase tracking-widest">
+              {mobileMenuOpen ? "Close" : "Menu"}
+            </span>
           </button>
         </div>
       </div>

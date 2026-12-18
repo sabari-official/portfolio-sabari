@@ -197,11 +197,6 @@ export function initSchema(db: Database.Database): void {
       ai_topics_json TEXT NOT NULL DEFAULT '[]',
       canonical_url TEXT NOT NULL DEFAULT '',
       intro_enabled INTEGER NOT NULL DEFAULT 1,
-      ai_pulse_mode TEXT NOT NULL DEFAULT 'auto',
-      ai_pulse_interval_sec INTEGER NOT NULL DEFAULT 30,
-      ai_pulse_sources_json TEXT NOT NULL DEFAULT '["motivation","tagline"]',
-      ai_pulse_query TEXT NOT NULL DEFAULT '',
-      ai_pulse_custom_items_json TEXT NOT NULL DEFAULT '[]',
       projects_kicker TEXT NOT NULL DEFAULT '01 / Selected Work',
       projects_heading TEXT NOT NULL DEFAULT 'Engineered Systems',
       projects_summary TEXT NOT NULL DEFAULT 'Applied AI agents, retrieval architectures, and computer vision pipelines engineered from research through production.',
@@ -279,15 +274,6 @@ export function initSchema(db: Database.Database): void {
     db.exec("ALTER TABLE projects DROP COLUMN linked_case_study_slug");
   }
   const metaCols = db.prepare("PRAGMA table_info(site_metadata)").all() as Array<{ name: string }>;
-  if (!metaCols.some((c) => c.name === "ai_pulse_mode")) {
-    db.exec("ALTER TABLE site_metadata ADD COLUMN ai_pulse_mode TEXT NOT NULL DEFAULT 'auto'");
-  }
-  if (!metaCols.some((c) => c.name === "ai_pulse_interval_sec")) {
-    db.exec("ALTER TABLE site_metadata ADD COLUMN ai_pulse_interval_sec INTEGER NOT NULL DEFAULT 30");
-  }
-  if (!metaCols.some((c) => c.name === "ai_pulse_custom_items_json")) {
-    db.exec("ALTER TABLE site_metadata ADD COLUMN ai_pulse_custom_items_json TEXT NOT NULL DEFAULT '[]'");
-  }
   if (!metaCols.some((c) => c.name === "seo_keywords_json")) {
     db.exec(
       "ALTER TABLE site_metadata ADD COLUMN seo_keywords_json TEXT NOT NULL DEFAULT '[\"Applied AI Engineer\",\"LLMs\",\"Multi-Agent Systems\",\"RAG\",\"Computer Vision\",\"PyTorch\",\"FastAPI\",\"Next.js\"]'"
@@ -305,12 +291,6 @@ export function initSchema(db: Database.Database): void {
   }
   if (!metaCols.some((c) => c.name === "canonical_url")) {
     db.exec("ALTER TABLE site_metadata ADD COLUMN canonical_url TEXT NOT NULL DEFAULT ''");
-  }
-  if (!metaCols.some((c) => c.name === "ai_pulse_sources_json")) {
-    db.exec("ALTER TABLE site_metadata ADD COLUMN ai_pulse_sources_json TEXT NOT NULL DEFAULT '[\"motivation\",\"tagline\"]'");
-  }
-  if (!metaCols.some((c) => c.name === "ai_pulse_query")) {
-    db.exec("ALTER TABLE site_metadata ADD COLUMN ai_pulse_query TEXT NOT NULL DEFAULT ''");
   }
   if (!metaCols.some((c) => c.name === "projects_kicker")) {
     db.exec("ALTER TABLE site_metadata ADD COLUMN projects_kicker TEXT NOT NULL DEFAULT '01 / Selected Work'");
@@ -363,13 +343,7 @@ export function initSchema(db: Database.Database): void {
     "UPDATE projects SET cover_image_url = '/uploads/projects/document-research-banner.webp' WHERE slug = 'intelligent-document-research-assistant' AND (cover_image_url = '' OR cover_image_url = '/photos/about-thoughtful.webp')"
   ).run();
 
-  // Strip deprecated news feeds from AI tagline/motivation metadata & set authoritative canonical URL
-  db.prepare(
-    "UPDATE site_metadata SET ai_pulse_mode = 'auto' WHERE ai_pulse_mode = 'news'"
-  ).run();
-  db.prepare(
-    "UPDATE site_metadata SET ai_pulse_sources_json = '[\"motivation\",\"tagline\"]' WHERE ai_pulse_sources_json LIKE '%hn%' OR ai_pulse_sources_json LIKE '%devto%' OR ai_pulse_sources_json LIKE '%curated%'"
-  ).run();
+  // Set authoritative canonical URL
   db.prepare(
     "UPDATE site_metadata SET canonical_url = 'https://sabarivasan-portfolio.vercel.app' WHERE canonical_url = ''"
   ).run();

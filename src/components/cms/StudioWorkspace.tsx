@@ -1069,18 +1069,6 @@ export function StudioWorkspace({
                           {draft.skills.length}
                         </p>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setSection("navigation")}
-                        className="group rounded-xl border border-[#222530] bg-[#090A0E] p-3 text-left transition-all hover:border-[#D1232B]"
-                      >
-                        <p className="font-mono-tech text-[9px] text-[#7A7E8C] group-hover:text-[#FF8A8E]">
-                          AI FEED -&gt;
-                        </p>
-                        <p className="mt-1 truncate font-mono-tech text-xs font-bold uppercase text-[#FF6B70]">
-                          Tech / AI lines · 60s
-                        </p>
-                      </button>
                     </div>
                   </div>
 
@@ -2324,31 +2312,7 @@ export function StudioWorkspace({
                       </div>
                     </div>
                   </div>
-
-                  {/* Live technical lines: fetched online, session-deduplicated, never saved */}
-                  <div className="studio-cyber-card flex flex-col gap-3.5 rounded-2xl p-5">
-                    <div>
-                      <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#FF6B70]">
-                        Live tech / AI feed
-                      </p>
-                      <h3 className="font-cyber mt-1 text-base font-bold text-[#F4F1EA]">
-                        Fresh engineering lines from the web
-                      </h3>
-                    </div>
-                    <p className="max-w-2xl text-sm leading-relaxed text-[#A6A39B]">
-                      The public site fetches programming and systems lines, filters out general motivation, and rotates without repeating a line during that visit. Quotes remain in temporary memory and are never written into the portfolio, database, or Studio.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#222530] pt-3 font-mono-tech text-[10px] text-[#8A8D96]">
-                      <span>Source</span>
-                      <a href="https://programming-quotesapi.vercel.app/docs" target="_blank" rel="noreferrer noopener" className="text-[#38B87C] hover:underline">
-                        Programming Quotes API ↗
-                      </a>
-                      <span aria-hidden="true">·</span>
-                      <span>60-second rotation</span>
-                      <span aria-hidden="true">·</span>
-                      <span>No persistent quote storage</span>
-                    </div>
-                  </div>                </form>
+                </form>
               )}
 
               {section === "versions" && (

@@ -375,17 +375,6 @@
   animation-play-state: paused;
 }
 
-.ai-workflow-object {
-  transform-origin: 52% 58%;
-  filter: drop-shadow(0 10px 16px rgba(209, 35, 43, 0.13));
-  animation: workflowFloat 7s ease-in-out infinite;
-}
-
-@keyframes workflowFloat {
-  0%, 100% { transform: perspective(500px) rotateY(-8deg) rotateX(3deg) translateY(0); }
-  50% { transform: perspective(500px) rotateY(-3deg) rotateX(0deg) translateY(-4px); }
-}
-
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

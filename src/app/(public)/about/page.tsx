@@ -45,6 +45,8 @@ export default function AboutPage() {
   };
   const visibleProjects = projects.filter((project) => project.isVisible);
   const visibleSkills = skills.filter((skill) => skill.isVisible);
+  const visibleExperiences = snapshot.experiences.filter((experience) => experience.isVisible);
+  const visibleEducation = snapshot.education.filter((item) => item.isVisible);
 
   return (
     <article className="studio-container min-w-0 py-14 sm:py-20">
@@ -81,6 +83,65 @@ export default function AboutPage() {
             <blockquote className="mt-8 max-w-3xl border-l-2 border-[#D1232B] pl-5 text-base italic leading-relaxed text-[#E6E3DC]">
               {profile.philosophy}
             </blockquote>
+          )}
+
+          {(visibleExperiences.length > 0 || visibleEducation.length > 0) && (
+            <section
+              className="mt-12 grid gap-8 sm:grid-cols-2"
+              aria-label="Education and experience"
+            >
+              {visibleExperiences.length > 0 && (
+                <section aria-labelledby="profile-experience">
+                  <h2 id="profile-experience" className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#FF6B70]">
+                    Experience
+                  </h2>
+                  <div className="mt-4 flex flex-col gap-3">
+                    {visibleExperiences.map((experience) => (
+                      <article key={experience.id} className="rounded-xl border border-[#262830] bg-[#141519]/70 p-4">
+                        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+                          <h3 className="text-sm font-bold text-[#F4F1EA]">{experience.role}</h3>
+                          {experience.period && (
+                            <p className="font-mono-tech text-[11px] text-[#A6A39B]">{experience.period}</p>
+                          )}
+                        </div>
+                        <p className="mt-1 text-sm font-medium text-[#FF8A8E]">{experience.organization}</p>
+                        {experience.location && (
+                          <p className="mt-1 text-xs text-[#8D8F98]">{experience.location}</p>
+                        )}
+                        {experience.description && (
+                          <p className="mt-3 text-sm leading-relaxed text-[#A6A39B]">{experience.description}</p>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {visibleEducation.length > 0 && (
+                <section aria-labelledby="profile-education">
+                  <h2 id="profile-education" className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#FF6B70]">
+                    Education
+                  </h2>
+                  <div className="mt-4 flex flex-col gap-3">
+                    {visibleEducation.map((item) => (
+                      <article key={item.id} className="rounded-xl border border-[#262830] bg-[#141519]/70 p-4">
+                        <h3 className="text-sm font-bold leading-relaxed text-[#F4F1EA]">{item.degree}</h3>
+                        <p className="mt-2 text-sm font-medium text-[#FF8A8E]">{item.institution}</p>
+                        {item.location && (
+                          <p className="mt-1 text-xs text-[#8D8F98]">{item.location}</p>
+                        )}
+                        {item.period && (
+                          <p className="mt-2 font-mono-tech text-[11px] text-[#A6A39B]">{item.period}</p>
+                        )}
+                        {item.details && (
+                          <p className="mt-3 text-sm leading-relaxed text-[#A6A39B]">{item.details}</p>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </section>
           )}
 
           <section className="mt-12" aria-labelledby="profile-projects">

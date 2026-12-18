@@ -183,14 +183,6 @@ export const siteMetadataSchema = z.object({
   aiTopics: z.array(z.string().trim().min(1).max(80)).max(25).optional().default([]),
   canonicalUrl: safeUrlSchema.optional().default(""),
   introEnabled: z.boolean(),
-  aiPulseMode: z.enum(["auto", "motivation", "tagline", "custom"]).optional().default("auto"),
-  aiPulseIntervalSec: z.number().int().min(0).max(300).optional().default(30),
-  aiPulseSources: z.array(z.enum(["motivation", "tagline"]))
-    .max(2)
-    .optional()
-    .default(["motivation", "tagline"]),
-  aiPulseQuery: z.string().trim().max(160).optional().default(""),
-  aiPulseCustomItems: z.array(z.string().trim().min(1).max(260)).max(20).optional().default([]),
   projectsKicker: z.string().trim().min(1).max(80).optional().default("01 / Selected Work"),
   projectsHeading: z.string().trim().min(1).max(120).optional().default("Engineered Systems"),
   projectsSummary: z

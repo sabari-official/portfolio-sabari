@@ -164,8 +164,6 @@ export interface NavigationItem {
   isVisible: boolean;
 }
 
-export type AiPulseMode = "auto" | "motivation" | "tagline" | "custom";
-
 export interface SiteMetadata {
   id: string;
   siteTitle: string;
@@ -177,11 +175,6 @@ export interface SiteMetadata {
   aiTopics: string[];
   canonicalUrl: string;
   introEnabled: boolean;
-  aiPulseMode: AiPulseMode;
-  aiPulseIntervalSec: number;
-  aiPulseSources: string[];
-  aiPulseQuery: string;
-  aiPulseCustomItems: string[];
   projectsKicker: string;
   projectsHeading: string;
   projectsSummary: string;

@@ -1,8 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { AiPulseItem } from "@/app/api/ai-pulse/route";
-import { fetchAiPulseItems } from "@/lib/ai-pulse-client";
+import { useEffect, useRef, useState } from "react";
 import type { ContactSettings, ProfileContent, SiteMetadata } from "@/lib/types";
 import { StudioAtmosphereCanvas } from "../motion/StudioAtmosphereCanvas";
 import { TechLogoBadge } from "../shared/TechLogoBadge";
@@ -170,152 +168,26 @@ function CyberpunkGlitchNameplate({
   );
 }
 
-/** Live tech and AI line panel. Each browser session skips every line it has already shown. */
-function TechAiTaglineDispatch({
-  compact = false,
-  testId = "ai-editorial-dispatch",
-}: {
-  compact?: boolean;
-  testId?: string;
-}) {
-  const [items, setItems] = useState<AiPulseItem[]>([]);
-  const [index, setIndex] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isUnavailable, setIsUnavailable] = useState(false);
-  const requestInFlight = useRef(false);
-  const seenLines = useRef(new Set<string>());
-  const currentIndex = useRef(0);
-
-  const loadQuotes = useCallback(() => {
-    if (requestInFlight.current) return;
-    requestInFlight.current = true;
-    setIsLoading(true);
-    setIsUnavailable(false);
-    setItems([]);
-    setIndex(0);
-    currentIndex.current = 0;
-    fetchAiPulseItems()
-      .then((nextItems) => {
-        const freshItems = nextItems.filter((item) => {
-          const key = item.title.trim().toLowerCase().replace(/\s+/g, " ");
-          return key.length > 0 && !seenLines.current.has(key);
-        });
-        if (freshItems.length === 0) {
-          setIsUnavailable(true);
-          return;
-        }
-        const shuffled = [...freshItems];
-        for (let i = shuffled.length - 1; i > 0; i -= 1) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-        }
-        for (const item of shuffled) {
-          seenLines.current.add(item.title.trim().toLowerCase().replace(/\s+/g, " "));
-        }
-        setItems(shuffled);
-        setIndex(0);
-      })
-      .catch(() => setIsUnavailable(true))
-      .finally(() => {
-        requestInFlight.current = false;
-        setIsLoading(false);
-      });
-  }, []);
-
-  useEffect(() => {
-    loadQuotes();
-  }, [loadQuotes]);
-
-  const advanceLine = useCallback(() => {
-    if (items.length === 0) {
-      loadQuotes();
-      return;
-    }
-    const nextIndex = currentIndex.current + 1;
-    if (nextIndex < items.length) {
-      currentIndex.current = nextIndex;
-      setIndex(nextIndex);
-      return;
-    }
-    loadQuotes();
-  }, [items.length, loadQuotes]);
-
-  useEffect(() => {
-    const timer = window.setInterval(advanceLine, 60_000);
-    return () => window.clearInterval(timer);
-  }, [advanceLine]);
-
-  const current = items[index];
-  const quoteText = current?.title || (
-    isLoading
-      ? "Fetching a fresh tech / AI line from the web…"
-      : "A new tech / AI line is temporarily unavailable."
-  );
-
+function HeroStatement({ compact = false }: { compact?: boolean }) {
   return (
     <div
-      data-testid={testId}
-      aria-live="polite"
       className={
         compact
-          ? "mx-auto flex w-full max-w-[360px] flex-col items-center text-center"
-          : "relative flex min-h-[106px] max-w-[510px] items-center border-l-[3px] border-[#D1232B] pl-4 pr-1"
+          ? "mx-auto w-full max-w-[360px] text-center"
+          : "max-w-[510px] text-left"
       }
     >
-      <div className={compact ? "w-full" : "min-w-0 max-w-[390px] pr-2"}>
-        <div className={`flex items-center gap-2 ${compact ? "justify-center" : ""}`}>
-          <span className="h-[2px] w-4 bg-[#D1232B]" aria-hidden="true" />
-          <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FF8A8E] sm:text-[11px]">
-            Tech / AI line
-          </span>
-        </div>
-        <p className="mt-2 font-display text-lg font-bold leading-[1.24] tracking-tight text-[#F4F1EA] sm:text-xl lg:text-[1.42rem]">
-          {quoteText}
-        </p>
-        <div className={`mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-tech text-[9px] text-[#8D8F98] ${compact ? "justify-center" : ""}`}>
-          {current?.author && <span>— {current.author}</span>}
-          {current && (
-            <a href={current.url} target="_blank" rel="noreferrer noopener" className="text-[#FF8A8E] underline decoration-[#FF8A8E]/40 underline-offset-2 hover:text-white">
-              Source · {current.sourceName}
-            </a>
-          )}
-          {current && (
-            <button
-              type="button"
-              onClick={advanceLine}
-              className="min-h-8 rounded-full border border-[#30333D] px-2.5 text-[#BDB9B2] transition-colors hover:border-[#D1232B] hover:text-white"
-            >
-              Next line ↗
-            </button>
-          )}
-          {isUnavailable && (
-            <button
-              type="button"
-              onClick={loadQuotes}
-              className="min-h-8 rounded-full border border-[#30333D] px-2.5 text-[#BDB9B2] transition-colors hover:border-[#D1232B] hover:text-white"
-            >
-              Try again
-            </button>
-          )}
-        </div>
-      </div>
-
-      {!compact && (
-        <svg className="ai-workflow-object ml-auto hidden h-[92px] w-[112px] shrink-0 sm:block" viewBox="0 0 190 128" fill="none" aria-hidden="true">
-          <path d="m21 88 48 26 101-55-48-26L21 88Z" fill="#15171D" stroke="#343743" />
-          <path d="m37 76 32 18 77-42-32-18-77 42Z" fill="#1C1D24" stroke="#D1232B" strokeOpacity=".75" />
-          <path d="m51 67 18 10 48-27-18-10-48 27Z" fill="#252630" stroke="#FF6B70" strokeOpacity=".8" />
-          <path d="m69 93 0-25m48 0V51m-48 17 48 0m0 0 29-16" stroke="#FF6B70" strokeOpacity=".7" strokeDasharray="3 4" />
-          <circle cx="69" cy="66" r="5" fill="#FF6B70" />
-          <circle cx="117" cy="51" r="5" fill="#D1232B" />
-          <circle cx="146" cy="51" r="4" fill="#38B87C" />
-          <path d="m63 36 14-8 13 7-14 8-13-7Z" fill="#202129" stroke="#3A3D48" />
-          <path d="m119 91 14-8 13 7-14 8-13-7Z" fill="#202129" stroke="#3A3D48" />
-          <path d="M20 105h34m95-8h22" stroke="#6C6F7B" strokeOpacity=".55" />
-          <path d="m30 20 4 4 8-9" stroke="#38B87C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="34" cy="20" r="10" stroke="#38B87C" strokeOpacity=".35" />
-        </svg>
-      )}
+      <p
+        className={[
+          "font-display font-bold leading-[1.24] tracking-tight text-[#F4F1EA]",
+          compact ? "text-base sm:text-lg" : "text-lg sm:text-xl lg:text-[1.42rem]",
+        ].join(" ")}
+      >
+        Bridging the gap between raw AI capabilities and dependable user products.
+      </p>
+      <p className="mt-2 font-mono-tech text-[11px] leading-relaxed text-[#A6A39B] sm:text-xs">
+        Applied AI · Agentic Systems · LLM Engineering · Full-Stack Development
+      </p>
     </div>
   );
 }
@@ -480,10 +352,10 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Bottom Left AI Editorial Dispatch & Far-Right Quick Actions Capsule */}
+        {/* Bottom Left Hero Statement & Far-Right Quick Actions Capsule */}
         <div className="relative z-[30] mt-auto flex w-full items-end justify-between gap-8 px-5 sm:px-8 lg:px-10">
           <div data-hero-enter>
-            <TechAiTaglineDispatch />
+            <HeroStatement />
           </div>
 
           <div
@@ -639,9 +511,7 @@ export function HeroSection({
         </div>
 
         <div className="relative z-[30] mt-5 w-full px-2">
-          <TechAiTaglineDispatch
-            testId="mobile-ai-editorial-dispatch"
-          />
+          <HeroStatement compact />
         </div>
       </div>
     </section>

@@ -232,16 +232,6 @@ export function getPortfolioSnapshot(mode: PublishStatus = "published"): Portfol
     ]),
     canonicalUrl: String(mRow.canonical_url || ""),
     introEnabled: Boolean(mRow.intro_enabled),
-    aiPulseMode: (["motivation", "tagline", "custom"].includes(String(mRow.ai_pulse_mode))
-      ? String(mRow.ai_pulse_mode)
-      : "auto") as SiteMetadata["aiPulseMode"],
-    aiPulseIntervalSec: Number(mRow.ai_pulse_interval_sec ?? 30),
-    aiPulseSources: parseJson<string[]>(
-      String(mRow.ai_pulse_sources_json || '["motivation","tagline"]'),
-      ["motivation", "tagline"]
-    ).filter((s) => s === "motivation" || s === "tagline"),
-    aiPulseQuery: String(mRow.ai_pulse_query || ""),
-    aiPulseCustomItems: parseJson<string[]>(String(mRow.ai_pulse_custom_items_json || "[]"), []),
     projectsKicker: String(mRow.projects_kicker || "01 / Selected Work"),
     projectsHeading: String(mRow.projects_heading || "Engineered Systems"),
     projectsSummary: String(
@@ -590,8 +580,7 @@ export function publishAllDraftToLive(): void {
       UPDATE site_metadata SET
         site_title = ?, meta_description = ?, og_title = ?, og_description = ?,
         seo_keywords_json = ?, ai_summary = ?, ai_topics_json = ?, canonical_url = ?,
-        intro_enabled = ?, ai_pulse_mode = ?, ai_pulse_interval_sec = ?,
-        ai_pulse_sources_json = ?, ai_pulse_query = ?, ai_pulse_custom_items_json = ?,
+        intro_enabled = ?,
         projects_kicker = ?, projects_heading = ?, projects_summary = ?,
         skills_kicker = ?, skills_heading = ?, hero_image_scale = ?,
         projects_image_scale = ?, skills_image_scale = ?, about_image_scale = ?, contact_image_scale = ?,
@@ -607,11 +596,6 @@ export function publishAllDraftToLive(): void {
       JSON.stringify(draft.metadata.aiTopics || []),
       draft.metadata.canonicalUrl || "",
       draft.metadata.introEnabled ? 1 : 0,
-      draft.metadata.aiPulseMode || "auto",
-      draft.metadata.aiPulseIntervalSec ?? 30,
-      JSON.stringify(draft.metadata.aiPulseSources || ["motivation", "tagline"]),
-      draft.metadata.aiPulseQuery || "",
-      JSON.stringify(draft.metadata.aiPulseCustomItems || []),
       draft.metadata.projectsKicker || "01 / Selected Work",
       draft.metadata.projectsHeading || "Engineered Systems",
       draft.metadata.projectsSummary || "",
