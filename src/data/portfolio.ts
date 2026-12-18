@@ -34,7 +34,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
     "labPhotoPath": "/photos/lab-sleeve-roll.webp",
     "contactPhotoPath": "/photos/contact-point.webp",
     "status": "published",
-    "updatedAt": "2026-12-18T09:51:18.293Z"
+    "updatedAt": "2026-12-18T18:48:41.530Z"
   },
   "experiences": [],
   "education": [],
@@ -698,7 +698,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       ],
       "architectureSummary": "Modular FastAPI orchestration backend coordinating specialized LLM-driven diagnostic, code-inspection, and test-verification agents inside containerized execution boundaries with a React inspection interface.",
       "implementationDetails": "Built around structured handoffs between log monitoring, Git history analysis, and sandboxed Docker test runs so proposed repairs are checked against actual test outcomes rather than unverified suggestions.",
-      "coverImageUrl": "",
+      "coverImageUrl": "/uploads/projects/guardian-ai-banner.webp",
       "galleryImageUrls": [],
       "videoUrl": "",
       "githubUrl": "https://github.com/sabari-official/AI_learndev.git",
@@ -718,7 +718,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 1,
       "status": "published",
-      "updatedAt": "2026-12-18T09:51:18.293Z"
+      "updatedAt": "2026-12-18T18:48:41.530Z"
     },
     {
       "id": "proj-kurinji-published",
@@ -750,7 +750,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       ],
       "architectureSummary": "PyTorch image preprocessing and classification inference wrapped in a FastAPI service returning species predictions and linked botanical metadata to a React frontend.",
       "implementationDetails": "Investigated botanical datasets and foundation model representations to handle fine-grained visual differences across flower morphologies and lighting conditions.",
-      "coverImageUrl": "/photos/about-thoughtful.webp",
+      "coverImageUrl": "/uploads/projects/kurinji-explorer-banner.webp",
       "galleryImageUrls": [],
       "videoUrl": "",
       "githubUrl": "",
@@ -770,7 +770,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 2,
       "status": "published",
-      "updatedAt": "2026-12-18T09:51:18.293Z"
+      "updatedAt": "2026-12-18T18:48:41.530Z"
     },
     {
       "id": "proj-rag-published",
@@ -804,7 +804,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       ],
       "architectureSummary": "Ingestion and chunking worker writing embeddings into PostgreSQL/pgvector, queried by a FastAPI + LangChain semantic retrieval layer that assembles grounded prompts for LLM generation.",
       "implementationDetails": "Focused on chunking boundaries, vector similarity retrieval quality, and prompt context assembly so responses stay anchored to the uploaded source material.",
-      "coverImageUrl": "/photos/about-thoughtful.webp",
+      "coverImageUrl": "/uploads/projects/document-research-banner.webp",
       "galleryImageUrls": [],
       "videoUrl": "",
       "githubUrl": "",
@@ -824,7 +824,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 3,
       "status": "published",
-      "updatedAt": "2026-12-18T09:51:18.293Z"
+      "updatedAt": "2026-12-18T18:48:41.530Z"
     }
   ],
   "labNotes": [
@@ -967,35 +967,46 @@ export const publishedPortfolio: PortfolioSnapshot = {
   ],
   "metadata": {
     "id": "meta-published",
-    "siteTitle": "Sabarivasan || Applied AI engineer",
-    "metaDescription": "Applied AI engineer. Personal portfolio of Sabarivasan covering Applied AI, LLMs, RAG, Agentic Systems, Computer Vision, and Full-Stack Engineering.",
-    "ogTitle": "Sabarivasan || Applied AI engineer",
-    "ogDescription": "Applied AI & Software Engineering portfolio featuring Guardian AI, Kurinji Explorer, Intelligent Document Research Assistant, and technical case studies.",
+    "siteTitle": "Sabarivasan E | Applied AI Engineer",
+    "metaDescription": "Sabarivasan E is an Applied AI Engineer building multi-agent systems, retrieval-augmented generation (RAG), computer vision, and production software with Python and TypeScript.",
+    "ogTitle": "Sabarivasan E | Applied AI Engineer",
+    "ogDescription": "Explore Sabarivasan E's applied AI work: Guardian AI multi-agent debugging, Kurinji Explorer computer vision, and a pgvector-powered document research assistant.",
     "seoKeywords": [
+      "Sabarivasan E",
+      "Sabarivasan Applied AI Engineer",
+      "Sabarivasan Portfolio",
       "Applied AI Engineer",
-      "LLMs",
+      "Generative AI Engineer",
+      "AI Agent Engineer",
       "Multi-Agent Systems",
-      "RAG",
-      "Computer Vision",
+      "Large Language Models",
+      "Retrieval-Augmented Generation",
+      "RAG Engineer",
+      "Computer Vision Engineer",
       "PyTorch",
+      "Python Developer",
       "FastAPI",
-      "Next.js"
+      "PostgreSQL pgvector",
+      "Next.js",
+      "TypeScript",
+      "Guardian AI",
+      "Kurinji Explorer",
+      "Intelligent Document Research Assistant"
     ],
-    "aiSummary": "Sabarivasan is an Applied AI Engineer specializing in Generative AI, Multi-Agent Systems, Retrieval-Augmented Generation (RAG), Computer Vision, and full-stack TypeScript/Python software engineering.",
+    "aiSummary": "Sabarivasan E is an Applied AI Engineer focused on Generative AI, multi-agent systems, retrieval-augmented generation (RAG), computer vision, and full-stack Python and TypeScript. His portfolio includes Guardian AI, Kurinji Explorer, and an intelligent document research assistant.",
     "aiTopics": [
-      "Generative AI",
-      "Agentic AI Systems",
-      "Context-Aware RAG",
-      "Computer Vision",
-      "Full-Stack Engineering"
+      "Applied AI Engineering",
+      "Generative AI and Large Language Models",
+      "Multi-Agent Systems and Agentic AI",
+      "Retrieval-Augmented Generation with PostgreSQL pgvector",
+      "Computer Vision with PyTorch",
+      "Python, FastAPI, TypeScript, and Next.js"
     ],
-    "canonicalUrl": "",
+    "canonicalUrl": "https://sabarivasan-portfolio.vercel.app",
     "introEnabled": true,
     "aiPulseMode": "auto",
     "aiPulseIntervalSec": 30,
     "aiPulseSources": [
-      "hn",
-      "devto",
       "motivation",
       "tagline"
     ],
@@ -1005,6 +1016,12 @@ export const publishedPortfolio: PortfolioSnapshot = {
     "projectsHeading": "Engineered Systems",
     "projectsSummary": "Applied AI agents, retrieval architectures, and computer vision pipelines engineered from research through production.",
     "skillsKicker": "Skills & Stack",
-    "skillsHeading": "Technical Domains"
+    "skillsHeading": "Technical Domains",
+    "heroImageScale": 130,
+    "projectsImageScale": 110,
+    "skillsImageScale": 135,
+    "aboutImageScale": 120,
+    "contactImageScale": 110,
+    "sectionImageScale": 108
   }
 };
