@@ -887,12 +887,21 @@ export function StudioWorkspace({
           </button>
 
           <Link
-            href="/"
+            href="/studio/preview"
             target="_blank"
             className="inline-flex min-h-[36px] items-center rounded-xl border border-[#262936] bg-[#111319] px-3 text-xs text-[#A6A39B] hover:text-[#F4F1EA]"
           >
-            View Site
+            Full Preview
           </Link>
+
+          <a
+            href={draft.metadata.canonicalUrl || "https://sabarivasan-portfolio.vercel.app"}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex min-h-[36px] items-center rounded-xl border border-[#262936] bg-[#111319] px-3 text-xs text-[#A6A39B] hover:text-[#F4F1EA]"
+          >
+            Live Site
+          </a>
 
           <button
             type="button"

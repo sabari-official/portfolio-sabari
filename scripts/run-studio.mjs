@@ -19,6 +19,7 @@ if (process.env.STUDIO_HOST) {
 const env = {
   ...process.env,
   ENABLE_STUDIO: "true",
+  STUDIO_STANDALONE: "true",
   STUDIO_DIST_DIR: ".next-studio",
 };
 delete env.VERCEL;
@@ -26,9 +27,9 @@ delete env.DISABLE_STUDIO;
 
 console.log("");
 console.log("==============================================================");
-console.log("  SABARIVASAN PRIVATE STUDIO (LOCAL ONLY — NOT HOSTED)");
-console.log(`  Studio Login : http://localhost:${port}/studio/login`);
-console.log("  Public Site  : Run `npm run dev` separately on port 3000");
+console.log("  SABARIVASAN PRIVATE STUDIO (STANDALONE LOCAL APP)");
+console.log(`  Open Studio  : http://localhost:${port}`);
+console.log("  Public Site  : Run `npm run dev` on port 3000 or visit Vercel");
 console.log("==============================================================");
 console.log("");
 

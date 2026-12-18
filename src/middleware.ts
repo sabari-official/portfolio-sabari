@@ -18,6 +18,19 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const hasTokenFormat = Boolean(token && token.length >= 20);
+
+  // In standalone `npm run studio` mode, Studio owns the entire local origin and boots directly to Login/Studio
+  if (
+    process.env.STUDIO_STANDALONE === "true" &&
+    !pathname.startsWith("/studio") &&
+    !pathname.startsWith("/api/")
+  ) {
+    const target = hasTokenFormat ? "/studio" : "/studio/login";
+    return NextResponse.redirect(new URL(target, request.url));
+  }
+
   if (pathname.startsWith("/studio")) {
     if (pathname === "/studio/login") {
       const res = NextResponse.next();
@@ -25,8 +38,7 @@ export function middleware(request: NextRequest) {
       return res;
     }
 
-    const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
-    if (!token || token.length < 20) {
+    if (!hasTokenFormat) {
       const loginUrl = new URL("/studio/login", request.url);
       return NextResponse.redirect(loginUrl);
     }
@@ -47,5 +59,13 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/studio/:path*", "/api/cms/:path*"],
+  matcher: [
+    "/",
+    "/about",
+    "/skills",
+    "/contact",
+    "/projects/:path*",
+    "/studio/:path*",
+    "/api/cms/:path*",
+  ],
 };

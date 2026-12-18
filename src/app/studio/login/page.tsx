@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import "@/app/studio/studio-theme.css";
@@ -79,12 +78,14 @@ export default function StudioLoginPage() {
           >
             <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
           </button>
-          <Link
-            href="/"
+          <a
+            href="https://sabarivasan-portfolio.vercel.app"
+            target="_blank"
+            rel="noreferrer noopener"
             className="studio-os-panel inline-flex min-h-[38px] items-center rounded-full border px-3.5 font-mono-tech text-[11px] hover:border-[#D1232B]"
           >
-            Public Site -&gt;
-          </Link>
+            Live Site -&gt;
+          </a>
         </div>
       </div>
 
