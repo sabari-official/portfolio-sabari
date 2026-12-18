@@ -34,7 +34,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
     "labPhotoPath": "/photos/lab-sleeve-roll.webp",
     "contactPhotoPath": "/photos/contact-point.webp",
     "status": "published",
-    "updatedAt": "2026-12-18T06:43:45.726Z"
+    "updatedAt": "2026-12-18T09:50:34.209Z"
   },
   "experiences": [
     {
@@ -733,7 +733,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 1,
       "status": "published",
-      "updatedAt": "2026-12-18T06:43:45.726Z"
+      "updatedAt": "2026-12-18T09:50:34.209Z"
     },
     {
       "id": "proj-kurinji-published",
@@ -785,7 +785,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 2,
       "status": "published",
-      "updatedAt": "2026-12-18T06:43:45.726Z"
+      "updatedAt": "2026-12-18T09:50:34.209Z"
     },
     {
       "id": "proj-rag-published",
@@ -839,7 +839,7 @@ export const publishedPortfolio: PortfolioSnapshot = {
       "isVisible": true,
       "displayOrder": 3,
       "status": "published",
-      "updatedAt": "2026-12-18T06:43:45.726Z"
+      "updatedAt": "2026-12-18T09:50:34.209Z"
     }
   ],
   "labNotes": [
